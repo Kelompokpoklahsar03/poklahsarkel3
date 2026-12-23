@@ -163,7 +163,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
         <li><a href="tamukelompok.html"><b>Tamu Kelompok &amp; Agenda Surat</b><span>Catatan tamu dan surat</span></a></li>
         <li><a href="kaskelompok.html"><b>Kas Kelompok</b><span>Pemasukan dan pengeluaran</span></a></li>
         <li><a href="notulenrapat.html"><b>Notulen Rapat</b><span>Catatan hasil rapat</span></a></li>
-        <li><a href="ruk.html"><b>RUK</b><span>Rencana Usaha Kelompok</span></a></li>
+        <li><a href="#rukdata" id="linkRukData"><b>RUK</b><span>Rencana Usaha Kelompok</span></a></li>
         <li><a href="rub.html"><b>RUB</b><span>Rencana Usaha Bersama</span></a></li>
       </ul>
     </section>
@@ -231,6 +231,22 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
   </main>
 </div>
 
+<!-- ==================== DATA RUK TUGAS 4 ==================== -->
+<div id="rukdata" style="display:none">
+  <header class="topbar"><div class="dwrap top-flex"><div>
+    <h1>Rencana Usaha Kelompok (RUK)</h1>
+    <p>Data Tugas 4: Google Form, Spreadsheet, dan Looker Studio Rencana Usaha Kelompok</p>
+  </div><div class="top-act"><button class="btn btn-out" id="rukBtnBack" type="button">← Kembali ke Menu</button></div></div></header>
+  <main class="dwrap dmain">
+    <div class="panel"><div class="phead"><div><h2>Google Form Rencana Usaha Kelompok</h2></div></div>
+      <iframe class="embed-frame" style="height:700px" src="https://docs.google.com/forms/d/e/1FAIpQLSebYiG8Y_6uPnOI9EO7jjaM-7tfG3u3JxSd1UxXzei2BXxfxA/viewform?embedded=true" title="Google Form RUK"></iframe></div>
+    <div class="panel"><div class="phead"><div><h2>Data Spreadsheet RUK</h2><p>19 data anggota Windy Sekumpul, Mina Karya Sejahtera, dan Banyu Berkah.</p></div></div>
+      <iframe class="embed-frame" style="height:600px" src="https://docs.google.com/spreadsheets/d/1lS-I5o5bXm7JEtTmvRf3ksYQrHLFe2ZU2Pt8mOBWaac/preview#gid=1766659220" title="Spreadsheet RUK"></iframe></div>
+    <div class="panel"><div class="phead"><div><h2>Looker Studio RUK</h2></div></div>
+      <iframe class="embed-frame" style="height:700px;border:0" src="https://datastudio.google.com/embed/reporting/a94b22d5-f688-48ed-9cbe-27f65db53793" title="Looker Studio RUK" allowfullscreen></iframe></div>
+  </main>
+</div>
+
 <!-- ==================== 3. HALAMAN PENDAFTARAN KELOMPOK ==================== -->
 <div id="pendaftaran">
   <header class="topbar">
@@ -293,7 +309,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
       <div class="phead">
         <div>
           <h2>Daftar Kelompok Per-Profil (Live Google Sheets)</h2>
-          <p>Setiap entri Google Form dipisahkan per profil dengan output <b>Profil (Bab V)</b>, <b>Laporan &amp; 15 Buku (Bab II)</b>, dan <b>Papan Nama (Bab IV)</b>.</p>
+          <p>Setiap entri Google Form dipisahkan per profil dengan output <b>Profil (Bab V)</b>, <b>Laporan &amp; 15 Administrasi (Bab II)</b>, dan <b>Papan Nama (Bab IV)</b>.</p>
         </div>
         <div class="tabs">
           <button type="button" class="active" data-view="table">Tabel Manajer</button>
@@ -918,6 +934,10 @@ const CONFIG = {
   HASILDATA_SHEET_PUB_URL: "",
   HASILDATA_LOOKER_URL: "https://lookerstudio.google.com/embed/reporting/a64c057c-b3fe-494a-9748-4d7ae6cacbfb",
 
+  RUK_SHEET_ID: "1lS-I5o5bXm7JEtTmvRf3ksYQrHLFe2ZU2Pt8mOBWaac",
+  RUK_GID: "1766659220",
+  RUK_SHEET_PUB_URL: "",
+
   SATMINKAL: "Balai Riset Perikanan Perairan Umum dan Penyuluhan Perikanan",
   AUTO_REFRESH_MS: 60000
 };
@@ -967,17 +987,19 @@ const viewDaftar    = document.getElementById("pendaftaran");
 const viewDataDasar = document.getElementById("datadasar");
 const viewAnggota   = document.getElementById("dataanggota");
 const viewKomoditas = document.getElementById("datakomoditas");
+const viewRukData = document.getElementById("rukdata");
 
 function syncRoute(){
   const h = location.hash;
-  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas") ? "block" : "none";
+  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas" && h !== "#rukdata") ? "block" : "none";
   viewUtama.style.display     = (h === "#menuutama") ? "block" : "none";
   viewHasilData.style.display = (h === "#hasildatakelompok") ? "block" : "none";
   viewDaftar.style.display    = (h === "#pendaftaran") ? "block" : "none";
   viewDataDasar.style.display = (h === "#datadasar") ? "block" : "none";
   viewAnggota.style.display   = (h === "#dataanggota") ? "block" : "none";
   viewKomoditas.style.display = (h === "#datakomoditas") ? "block" : "none";
-  if (h === "#hasildatakelompok" || h === "#menuutama" || h === "#pendaftaran" || h === "#datadasar" || h === "#dataanggota" || h === "#datakomoditas") window.scrollTo(0, 0);
+  viewRukData.style.display = (h === "#rukdata") ? "block" : "none";
+  if (h === "#hasildatakelompok" || h === "#menuutama" || h === "#pendaftaran" || h === "#datadasar" || h === "#dataanggota" || h === "#datakomoditas" || h === "#rukdata") window.scrollTo(0, 0);
   if (h === "#pendaftaran") { toggleExtra(null); loadData(); }
   if (h === "#hasildatakelompok") { toggleHdExtra(null); loadHasilData(); }
   if (h === "#datadasar") { toggleDdExtra(null); loadDataDasar(); }
@@ -994,6 +1016,8 @@ document.getElementById("linkPendaftaran").addEventListener("click", e => { e.pr
 document.getElementById("linkDataDasar").addEventListener("click", e => { e.preventDefault(); location.hash = "#datadasar"; });
 document.getElementById("linkDataAnggota").addEventListener("click", e => { e.preventDefault(); location.hash = "#dataanggota"; });
 document.getElementById("linkDataKomoditas").addEventListener("click", e => { e.preventDefault(); location.hash = "#datakomoditas"; });
+document.getElementById("linkRukData").addEventListener("click", e => { e.preventDefault(); location.hash = "#rukdata"; });
+document.getElementById("rukBtnBack").addEventListener("click", backToMenu);
 document.getElementById("btnBackUtama").addEventListener("click", backToMenu);
 document.getElementById("hdBtnBack").addEventListener("click", backToMenu);
 document.getElementById("btnBackMenu").addEventListener("click", backToMenu);
@@ -1018,43 +1042,13 @@ q.addEventListener("input", function(){
   kosong.style.display = total ? "none" : "block";
 });
 
-const FALLBACK_ROWS = [
-  {
-    nama:"Poklahsar Windy Sekumpul",tahunBerdiri:"2008",tanggalBerdiri:"12/05/2008",status:"Aktif",ketua:"Wiwik Kusumawati",sekretaris:"Rina Marlina",bendahara:"Siti Aminah",hpKetua:"0812-5100-1122",jumlahAnggota:15,jenis:"POKLAHSAR",kelas:"Madya",skor:"245",provinsi:"Kalimantan Selatan",kabKota:"Kabupaten Banjar",kecamatan:"Martapura",desa:"Sekumpul",alamat:"Jl. Sekumpul Raya RT 03 RW 01",kodeWilayah:"63.03.05",tanggalKukuh:"18/06/2018",noSertifikat:"523/112/DKP-BJR/2018",komoditas:"Abon Ikan Gabus, Kerupuk Patin",produksiTon:"3.40",produktivitas:"85% kapasitas",asetNominal:42000000,
-    latarBelakang:"Berawal dari ibu-ibu pengolah ikan tradisional di Sekumpul yang ingin meningkatkan nilai tambah hasil tangkapan ikan lokal.",
-    tujuan:"Meningkatkan pendapatan keluarga pengolah ikan melalui produk olahan higienis dan berdaya saing.",
-    visiLabel:true,
-    visi:"POKLAHSAR Windy Sekumpul adalah menjadi usaha pengolahan hasil perikanan yang mandiri dan berkembang serta mampu menghasilkan produk berkualitas.",
-    misi:"POKLAHSAR Windy Sekumpul adalah mengembangkan produk olahan berbahan dasar hasil perikanan, menjaga kualitas produk, meningkatkan pemasaran, serta mengembangkan usaha secara berkelanjutan guna meningkatkan kesejahteraan."
-  },
-  {
-    nama:"Poklahsar Berkat Sejahtera",tahunBerdiri:"2015",tanggalBerdiri:"10/08/2015",status:"Aktif",ketua:"Sugianoor",jumlahAnggota:12,jenis:"POKLAHSAR",kelas:"Pemula",skor:"171",provinsi:"Kalimantan Selatan",kabKota:"Kabupaten Banjar",kecamatan:"Astambul",desa:"Pasar Jati",kodeWilayah:"63.03.07",tanggalKukuh:"20/09/2016",komoditas:"Ikan Asin & Pindang Patin",produksiTon:"2.10",produktivitas:"72% kapasitas",
-    visiLabel:false,
-    visi:"Visi POKLAHSAR Berkat Sejahtera adalah mewujudkan usaha pengolahan dan pemasaran hasil perikanan yang mandiri, produktif, dan berkelanjutan.",
-    misi:"Misi POKLAHSAR Berkat Sejahtera adalah mengembangkan diversifikasi produk olahan hasil perikanan, menjaga kualitas produk, meningkatkan pemasaran, serta mengoptimalkan pemanfaatan hasil perikanan untuk meningkatkan nilai ekonomi dan kesejahteraan anggota kelompok."
-  },
-  {
-    nama:"Poklahsar Maju Bersama",tahunBerdiri:"2018",tanggalBerdiri:"04/03/2018",status:"Aktif",ketua:"Marlina",jumlahAnggota:10,jenis:"POKLAHSAR",kelas:"Pemula",skor:"167",provinsi:"Kalimantan Selatan",kabKota:"Kota Banjarbaru",kecamatan:"Landasan Ulin",desa:"Guntung Manggis",kodeWilayah:"63.72.02",tanggalKukuh:"15/11/2019",komoditas:"Nugget & Pentol Ikan Haruan",produksiTon:"1.85",produktivitas:"78% kapasitas",
-    visiLabel:true,
-    visi:"Visi POKLAHSAR Maju Bersama adalah mewujudkan usaha pengolahan dan pemasaran hasil perikanan yang mandiri, produktif, dan berdaya saing.",
-    misi:"Misi POKLAHSAR Maju Bersama adalah mengembangkan berbagai produk olahan ikan, menjaga kualitas produk, meningkatkan pemasaran, serta mengoptimalkan pemanfaatan hasil perikanan untuk meningkatkan nilai ekonomi dan kesejahteraan anggota kelompok."
-  },
-  {
-    nama:"POKLASAR AL KHALIFI",tahunBerdiri:"2018",tanggalBerdiri:"19/07/2018",status:"Aktif",ketua:"Siti Rahmah",jumlahAnggota:11,jenis:"POKLAHSAR",kelas:"Madya",skor:"230",provinsi:"Kalimantan Selatan",kabKota:"Kabupaten Banjar",kecamatan:"Karang Intan",desa:"Mandiangin",kodeWilayah:"63.03.06",tanggalKukuh:"11/02/2021",komoditas:"Keripik Kulit Patin & Amplang",produksiTon:"2.90",produktivitas:"82% kapasitas",
-    visiLabel:false,
-    visi:"Visi POKLAHSAR Al Khalifi adalah menjadi kelompok pengolah dan pemasar hasil perikanan yang mandiri dan produktif dalam mengembangkan produk olahan ikan patin guna meningkatkan kesejahteraan anggota.",
-    misi:"Misi kelompok adalah meningkatkan keterampilan anggota dalam pengolahan hasil perikanan, mengembangkan kualitas dan variasi produk, memperkuat kerja sama kelompok, serta memperluas pemasaran produk hasil perikanan."
-  },
-  {
-    nama:"POKLAHSAR KAMILAH",tahunBerdiri:"2019",tanggalBerdiri:"22/04/2019",status:"Aktif",ketua:"Nurhayani",jumlahAnggota:10,jenis:"POKLAHSAR",kelas:"Utama",skor:"341",provinsi:"Kalimantan Selatan",kabKota:"Kota Banjarmasin",kecamatan:"Banjarmasin Utara",desa:"Alalak Tengah",kodeWilayah:"63.71.04",tanggalKukuh:"09/10/2023",komoditas:"Amplang Tenggiri & Bandeng Presto",produksiTon:"4.60",produktivitas:"91% kapasitas",
-    visiLabel:false,
-    visi:"Visi POKLAHSAR Kamilah adalah mewujudkan kelompok usaha pengolahan dan pemasaran hasil perikanan yang mandiri dan berkembang guna meningkatkan kesejahteraan anggota.",
-    misi:"Misi POKLAHSAR Kamilah adalah mengembangkan keterampilan anggota dalam mengolah hasil perikanan, meningkatkan kerja sama kelompok, memanfaatkan potensi perikanan secara optimal, serta mengembangkan pemasaran produk olahan untuk meningkatkan pendapatan anggota kelompok."
-  }
-];
+const FALLBACK_ROWS = [];
 
 const KODE_KELAS = {pemula:"1",madya:"2",utama:"3"};
 const KODE_JENIS = {pokdakan:"1",kub:"2",poklahsar:"3",poklasar:"3",kugar:"4",pokmaswas:"5"};
+const KODE_WILAYAH_KECAMATAN = {"sungai tabuk":"63.03.04","martapura":"63.03.05","karang intan":"63.03.06","astambul":"63.03.07"};
+const DATA_WILAYAH_KELOMPOK = {"mina karya sejahtera":{kabKota:"Kabupaten Banjar",kecamatan:"Sungai Tabuk",desa:"Sungai Bakung",kodeWilayah:"63.03.04",tanggalBerdiri:"14/03/2018"}};
+function wilayahKelompok(nama){const key=String(nama||"").toLowerCase().replace(/poklahsar|poklasar/g,"").replace(/\s+/g," ").trim();return DATA_WILAYAH_KELOMPOK[key]||{}}
 const BUKU_15 = [
   "1. Anggaran Dasar / ART (AD/ART)","2. Buku Data Anggota Kelompok","3. Buku Tamu Kelompok",
   "4. Buku Kas Kelompok","5. Buku Produksi Kelompok","6. Buku Notulen Rapat/Pertemuan",
@@ -1065,12 +1059,12 @@ const BUKU_15 = [
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function rupiah(n){return "Rp "+(Number(String(n||0).replace(/[^\d.-]/g,""))||0).toLocaleString("id-ID")}
-function toMMYY(d,y){if(d){const m=String(d).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m)return m[2].padStart(2,"0")+m[3].slice(-2)}const yr=String(y||"2019").replace(/\D/g,"");return"01"+(yr.length>=2?yr.slice(-2):"19")}
+function toMMYY(d,y){if(d){const m=String(d).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m)return m[2].padStart(2,"0")+m[3].slice(-2)}const yr=String(y||"").replace(/\D/g,"");return yr.length>=2?"--"+yr.slice(-2):"----"}
 function kodeReg(g){
   if(g.kodeRegManual)return g.kodeRegManual;
   const k=KODE_KELAS[(g.kelas||"pemula").toLowerCase()]||"1";
   const jk=Object.keys(KODE_JENIS).find(x=>(g.jenis||g.nama||"").toLowerCase().includes(x))||"poklahsar";
-  const wil=(g.kodeWilayah&&/^\d{2}\.\d{2}\.\d{2}$/.test(g.kodeWilayah))?g.kodeWilayah:"63.03.05";
+  const wil=(g.kodeWilayah&&/^\d{2}\.\d{2}\.\d{2}$/.test(g.kodeWilayah))?g.kodeWilayah:(KODE_WILAYAH_KECAMATAN[String(g.kecamatan||"").toLowerCase()]||"--.--.--");
   return `${k}.${KODE_JENIS[jk]}.${wil}.${toMMYY(g.tanggalBerdiri,g.tahunBerdiri)}.${toMMYY(g.tanggalKukuh,g.tahunBerdiri)}`;
 }
 function pick(o,kws){const ks=Object.keys(o);for(const kw of kws){const f=ks.find(k=>k.toLowerCase().includes(kw));if(f&&String(o[f]).trim()!=="")return String(o[f]).trim()}return""}
@@ -1108,21 +1102,23 @@ function norm(raw,idx){
   const visiFinal = (fb ? raw.visi : vmSheet.visi) || pre.visi || defVisi;
   const misiFinal = (fb ? raw.misi : vmSheet.misi) || pre.misi || (vmSheet.visi ? "" : defMisi);
   const showLabel = fb ? Boolean(raw.visiLabel) : (vmSheet.visi ? false : (pre.visi ? Boolean(pre.visiLabel) : true));
+  const wilFix = wilayahKelompok(nama);
+  const kecamatanFinal = (fb?raw.kecamatan:pick(raw,["kecamatan"])) || pre.kecamatan || wilFix.kecamatan || "-";
   return {
     id:idx+1,nama,jenis:jRaw.toUpperCase(),
     kelas:/utama/i.test(kRaw)?"Utama":/madya/i.test(kRaw)?"Madya":"Pemula",
     skor:(fb?raw.skor:pick(raw,["skor","nilai"])) || pre.skor || "-",
     status:(fb?raw.status:pick(raw,["status"])) || pre.status || "Aktif",
     tahunBerdiri:(fb?raw.tahunBerdiri:pick(raw,["tahun berdiri","tahun pendirian"])) || pre.tahunBerdiri || "-",
-    tanggalBerdiri:(fb?raw.tanggalBerdiri:pick(raw,["tanggal pendirian","tanggal berdiri"])) || pre.tanggalBerdiri || "",
+    tanggalBerdiri:(fb?raw.tanggalBerdiri:pick(raw,["tanggal pendirian","tanggal berdiri"])) || pre.tanggalBerdiri || wilFix.tanggalBerdiri || "",
     tanggalKukuh:(fb?raw.tanggalKukuh:pick(raw,["tanggal pengukuhan","pengukuhan"])) || pre.tanggalKukuh || "",
     noSertifikat:(fb?raw.noSertifikat:pick(raw,["nomor sertifikat","no sertifikat","sk","badan hukum"])) || pre.noSertifikat || "-",
     kodeRegManual:fb?"":pick(raw,["kode registrasi","no reg","kodifikasi"]),
-    kodeWilayah:(fb?raw.kodeWilayah:pick(raw,["kode wilayah","permendagri"])) || pre.kodeWilayah || "63.03.05",
+    kodeWilayah:(fb?raw.kodeWilayah:pick(raw,["kode wilayah","permendagri"])) || pre.kodeWilayah || wilFix.kodeWilayah || KODE_WILAYAH_KECAMATAN[String(kecamatanFinal).toLowerCase()] || "-",
     provinsi:(fb?raw.provinsi:pick(raw,["provinsi"])) || pre.provinsi || "Kalimantan Selatan",
-    kabKota:(fb?raw.kabKota:pick(raw,["kabupaten","kab/kota","kota"])) || pre.kabKota || "-",
-    kecamatan:(fb?raw.kecamatan:pick(raw,["kecamatan"])) || pre.kecamatan || "-",
-    desa:(fb?raw.desa:pick(raw,["desa","kelurahan"])) || pre.desa || "-",
+    kabKota:(fb?raw.kabKota:pick(raw,["kabupaten","kab/kota","kota"])) || pre.kabKota || wilFix.kabKota || "-",
+    kecamatan:kecamatanFinal,
+    desa:(fb?raw.desa:pick(raw,["desa","kelurahan"])) || pre.desa || wilFix.desa || "-",
     alamat:(fb?raw.alamat:pick(raw,["alamat","sekretariat"])) || pre.alamat || "-",
     koordinat:(fb?raw.koordinat:pick(raw,["koordinat"])) || pre.koordinat || "-",
     ketua:(fb?raw.ketua:pick(raw,["nama ketua","ketua"])) || pre.ketua || "-",
@@ -1220,13 +1216,13 @@ async function loadData(){
     if(CONFIG.SHEET_ID) st.innerHTML=`<span class="dot" style="background:#0b5ed7"></span>Mengambil data terbaru dari Google Sheets...`;
     const rows=await fetchSheetRows(CONFIG.SHEET_ID, CONFIG.GID, CONFIG.SHEET_PUB_URL);
     if(rows && rows.length){
-      allGroups=rows.map((r,i)=>norm(r,i));
+      allGroups=rows.map((r,i)=>norm(r,i)).filter(g=>!/^Kelompok #\d+$/i.test(String(g.nama||"").trim())).map((g,i)=>({...g,id:i+1}));
       st.innerHTML=`<span class="dot"></span>Terhubung Live ke Google Sheets (${allGroups.length} kelompok)`;
       lu.textContent="Sinkron: "+new Date().toLocaleTimeString("id-ID");
       renderAll(); return;
     }
   }catch(e){
-    st.innerHTML=`<span class="dot" style="background:#dc2626"></span>Gagal baca Google Sheets (cek Share = Anyone with link). Menampilkan data cadangan.`;
+    st.innerHTML=`<span class="dot" style="background:#dc2626"></span>Gagal baca Google Sheets (cek Share = Anyone with link).`;
     allGroups=FALLBACK_ROWS.map((r,i)=>norm(r,i));
     renderAll(); return;
   }
@@ -1276,7 +1272,7 @@ function renderAll(){
     </div>
     <div class="gfoot">
       <button class="btn btn-pri btn-sm" type="button" onclick="openDoc(${g.id},'profil')">📄 Profil (Bab V)</button>
-      <button class="btn btn-soft btn-sm" type="button" onclick="openDoc(${g.id},'laporan')">📊 Laporan &amp; 15 Buku</button>
+      <button class="btn btn-soft btn-sm" type="button" onclick="openDoc(${g.id},'laporan')">📊 Laporan &amp; 15 Administrasi</button>
       <button class="btn btn-soft btn-sm" type="button" onclick="openDoc(${g.id},'papan')">🪧 Papan Nama</button>
     </div></article>`).join("");
 }
@@ -1305,7 +1301,7 @@ async function _profilSources(){
   ];
   const out={};
   await Promise.all(defs.map(async([k,sid,gid,pub])=>{
-    try{out[k]=await fetchSheetRows(sid,gid,pub)||[]}catch(_){out[k]=[]}
+    try{out[k]=await Promise.race([fetchSheetRows(sid,gid,pub),new Promise(r=>setTimeout(()=>r([]),8000))])||[]}catch(_){out[k]=[]}
   }));
   _profilCache=out;return out;
 }
@@ -1399,6 +1395,137 @@ async function renderProfilGabungan(g,b){
     <p style="font-size:13px;margin-top:10px">Profil ini disusun dari data gabungan pendaftaran kelompok, data dasar, data anggota, komoditas, hasil data, dan RUK${token?` dengan Token <b>${esc(token)}</b>`:""}.</p>`;
 }
 
+
+let _adminCache=null;
+const _ADMIN_FALLBACK={"adart": [{"Cap waktu": "23/12/2026 2:48:31", "Nama Poklahsar": "Poklahsar Windy Sekumpul", "Token Kelompok": "08Wiif", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui. Di Formulir Data Dasar, Nomor Badan Hukum tertulis \"-\"."}, {"Cap waktu": "23/12/2026 2:49:01", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui. Di Formulir Data Dasar, Nomor Badan Hukum tertulis dummy, jadi belum bisa dipastikan."}, {"Cap waktu": "23/12/2026 2:49:27", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui. Di Formulir Data Dasar, Nomor Badan Hukum tertulis dummy, jadi belum bisa dipastikan."}, {"Cap waktu": "23/12/2026 2:55:58", "Nama Poklahsar": "Poklahsar Berkat Sejahtera", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:56:23", "Nama Poklahsar": "Poklahsar Maju Bersama", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:56:42", "Nama Poklahsar": "POKLAHSAR AL KHALIFI", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "inta", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:56:58", "Nama Poklahsar": "POKLAHSAR KAMILAH", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:57:17", "Nama Poklahsar": "Poklahsar Panila Manis", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:57:34", "Nama Poklahsar": "berkah manis sekumpul", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}, {"Cap waktu": "23/12/2026 2:57:52", "Nama Poklahsar": "al husna", "Token Kelompok": "", "Status AD/ART": "Belum diketahui", "#REF!": "", "Link Dokumen AD/ART": "", "Keterangan": "Status AD/ART belum diketahui, belum ada sumber tertulis yang memastikan."}], "bukutamu": [{"Timestamp": "01/12/2026 21:50:43", "Token Kelompok": "POK-ALK", "Token Anggota": "Siti 44Kabu", "Tanggal Kunjungan": "03/11/2026", "  Nama Tamu": "Siti Rahmah", "  Instansi/Asal  ": "Kabupaten Banjar, Kalimantan Selatan", "  Jabatan  ": "Ketua", "  Keperluan Kunjungan  ": "Pendampingan budidaya ikan pekarangan"}, {"Timestamp": "01/12/2026 21:52:23", "Token Kelompok": "POK-KML", "Token Anggota": "Nurha45Kelu", "Tanggal Kunjungan": "05/11/2026", "  Nama Tamu": "Nurhayati", "  Instansi/Asal  ": "Kelurahan Pejala, Kecamatan Penajam, Kabupaten Penajam Paser Utara, Kalimantan Timur", "  Jabatan  ": "Ketua", "  Keperluan Kunjungan  ": "Monitoring kegiatan pemanfaatan lahan pekarangan"}, {"Timestamp": "01/12/2026 21:53:57", "Token Kelompok": "POK-ALK", "Token Anggota": "Muham39Kabu", "Tanggal Kunjungan": "10/11/2026", "  Nama Tamu": "Muhammad Arif", "  Instansi/Asal  ": "Kabupaten Banjar, Kalimantan Selatan", "  Jabatan  ": "Sekretaris", "  Keperluan Kunjungan  ": "Penawaran bibit dan pakan ikan"}, {"Timestamp": "01/12/2026 21:55:27", "Token Kelompok": "POK-KML", "Token Anggota": "Sitti39Kelu", "Tanggal Kunjungan": "17/11/2026", "  Nama Tamu": "Sitti Aisyah", "  Instansi/Asal  ": "Kelurahan Pejala, Kecamatan Penajam, Kabupaten Penajam Paser Utara, Kalimantan Timur", "  Jabatan  ": "Sekretaris", "  Keperluan Kunjungan  ": "Sosialisasi pemanfaatan pangan lokal ikan"}, {"Timestamp": "01/12/2026 21:57:05", "Token Kelompok": "POK-ALK", "Token Anggota": "Norha42Kabu", "Tanggal Kunjungan": "24/11/2026", "  Nama Tamu": "Norhasanah", "  Instansi/Asal  ": "Kabupaten Banjar, Kalimantan Selatan", "  Jabatan  ": "Bendahara", "  Keperluan Kunjungan  ": "Observasi dan wawancara kegiatan kelompok"}], "kas": [{"Cap waktu": "15/12/2026 3:04:50", "1. Tanggal Transaksi": "10/05/2026", "2. Jenis transaksi": "Pemasukan (masuk )", "3. Uraian Transaksi": "Penjualan kerupuk ikan", "4. Uraian Transaksi": "Penjualan produk", "5. Banyaknya": "50", "6. Satuan": "Kg", "7. Harga Satuann (Rp)": "15000", "8. Jumlah Pemasukan (Rp)": "750000", "9. Jumlah Pengeluaran (Rp)": "-", "10. Cara Transaksi": "Transfer bank", "11. Bukti Transaksi": "https://drive.google.com/open?id=1dtZQiBrg-057LiP6ikDTfGgpiV7jzGxH", "token kelompok": "08Wiif"}, {"Cap waktu": "15/12/2026 3:07:05", "1. Tanggal Transaksi": "11/12/2026", "2. Jenis transaksi": "Pengeluaran (keluar)", "3. Uraian Transaksi": "Pembelian bahan baku ikan", "4. Uraian Transaksi": "Pembelian bahan baku", "5. Banyaknya": "25", "6. Satuan": "Kg", "7. Harga Satuann (Rp)": "20000", "8. Jumlah Pemasukan (Rp)": "", "9. Jumlah Pengeluaran (Rp)": "500000", "10. Cara Transaksi": "Tunai", "11. Bukti Transaksi": "https://drive.google.com/open?id=1vWGvRRCMXm94j_3-LWx8cyALt7hTyk70", "token kelompok": "15Suif"}, {"Cap waktu": "15/12/2026 3:09:12", "1. Tanggal Transaksi": "12/03/2026", "2. Jenis transaksi": "Pemasukan (masuk )", "3. Uraian Transaksi": "Iuran wajib anggota bulan Desember ", "4. Uraian Transaksi": "Iuran anggota", "5. Banyaknya": "10", "6. Satuan": "Kali", "7. Harga Satuann (Rp)": "10000", "8. Jumlah Pemasukan (Rp)": "100000", "9. Jumlah Pengeluaran (Rp)": "-", "10. Cara Transaksi": "E-wallet/QRIS", "11. Bukti Transaksi": "https://drive.google.com/open?id=1zykeSLKzzm6WP6WJObd-2j5wFFLCe1Ih", "token kelompok": "18Maif"}, {"Cap waktu": "22/12/2026 21:37:37", "1. Tanggal Transaksi": "22/12/2026", "2. Jenis transaksi": "", "3. Uraian Transaksi": "", "4. Uraian Transaksi": "", "5. Banyaknya": "", "6. Satuan": "", "7. Harga Satuann (Rp)": "", "8. Jumlah Pemasukan (Rp)": "", "9. Jumlah Pengeluaran (Rp)": "", "10. Cara Transaksi": "", "11. Bukti Transaksi": "", "token kelompok": "08Wiif"}, {"Cap waktu": "22/12/2026 21:37:51", "1. Tanggal Transaksi": "22/12/2026", "2. Jenis transaksi": "", "3. Uraian Transaksi": "", "4. Uraian Transaksi": "", "5. Banyaknya": "", "6. Satuan": "", "7. Harga Satuann (Rp)": "", "8. Jumlah Pemasukan (Rp)": "", "9. Jumlah Pengeluaran (Rp)": "", "10. Cara Transaksi": "", "11. Bukti Transaksi": "", "token kelompok": "15Suif"}, {"Cap waktu": "22/12/2026 21:38:05", "1. Tanggal Transaksi": "22/12/2026", "2. Jenis transaksi": "", "3. Uraian Transaksi": "", "4. Uraian Transaksi": "", "5. Banyaknya": "", "6. Satuan": "", "7. Harga Satuann (Rp)": "", "8. Jumlah Pemasukan (Rp)": "", "9. Jumlah Pengeluaran (Rp)": "", "10. Cara Transaksi": "", "11. Bukti Transaksi": "", "token kelompok": "18Maif"}], "notulen": [{"Timestamp": "01/12/2026 22:21:39", "Token Kelompok": "POK-ALK", "Token Anggota": "Muham39Kabu", "Tanggal Rapat ": "06/11/2026", "  Waktu Mulai  ": "9:00:00", "  Tempat Rapat  ": "Rumah Ibu Siti Rahmah", "  Agenda Rapat  ": "Evaluasi tangkapan ikan bulan Oktober", "  Pimpinan Rapat  ": "Siti Rahmah", "  Notulis  ": "Muhammad Arif", "  Isi Pembahasan  ": "Hasil tangkapan ikan meningkat; disepakati memperbesar ukuran tambak pada bulan berikutnya", "  Penanggung Jawab  ": "Norhasanah"}, {"Timestamp": "01/12/2026 22:23:46", "Token Kelompok": "POK-KML", "Token Anggota": "Sitti39Kelu", "Tanggal Rapat ": "08/11/2026", "  Waktu Mulai  ": "15:30:00", "  Tempat Rapat  ": "Balai Pertemuan Kelurahan Pejala", "  Agenda Rapat  ": "Pembagian tugas perawatan bibit ikan", "  Pimpinan Rapat  ": "Nurhayati", "  Notulis  ": "Sitti Aisyah", "  Isi Pembahasan  ": "Anggota dibagi menjadi 3 regu piket perawatan bibit ikan secara bergilir", "  Penanggung Jawab  ": "Hasnah"}, {"Timestamp": "01/12/2026 22:25:43", "Token Kelompok": "POK-ALK", "Token Anggota": "Muham39Kabu", "Tanggal Rapat ": "13/11/2026", "  Waktu Mulai  ": "10:00:00", "  Tempat Rapat  ": "Rumah Bapak H. Mulyadi", "  Agenda Rapat  ": "Pembahasan iuran kas kelompok", "  Pimpinan Rapat  ": "Siti Rahmah", "  Notulis  ": "Muhammad Arif", "  Isi Pembahasan  ": "Iuran kas ditetapkan Rp10.000 per anggota setiap bulan untuk keperluan budidaya", "  Penanggung Jawab  ": "Norhasanah"}, {"Timestamp": "01/12/2026 22:26:57", "Token Kelompok": "POK-KML", "Token Anggota": "Sitti39Kelu", "Tanggal Rapat ": "20/11/2026", "  Waktu Mulai  ": "14:00:00", "  Tempat Rapat  ": "Rumah Ibu Nurhayati", "  Agenda Rapat  ": "Persiapan kunjungan dari Dinas Perikanan", "  Pimpinan Rapat  ": "Nurhayati", "  Notulis  ": "Sitti Aisyah", "  Isi Pembahasan  ": "Tempat budidaya dirapikan dan dokumentasi kegiatan dilengkapi sebelum kunjungan", "  Penanggung Jawab  ": "Nurlia"}, {"Timestamp": "01/12/2026 22:29:02", "Token Kelompok": "POK-ALK", "Token Anggota": "Muham39Kabu", "Tanggal Rapat ": "27/11/2026", "  Waktu Mulai  ": "16:00:00", "  Tempat Rapat  ": "Balai Desa", "  Agenda Rapat  ": "Rencana pengolahan hasil tangkapan menjadi produk olahan", "  Pimpinan Rapat  ": "Siti Rahmah", "  Notulis  ": "Muhammad Arif", "  Isi Pembahasan  ": "Disepakati uji coba pembuatan kerupuk ikan dan bakso ikan untuk dijual", "  Penanggung Jawab  ": "Rizki Amelia"}], "rkk": [{"Token Kelompok \nberikut ini token kelompok": "", "Nama Kelompok ": "poklahsar jaya abadi", "Alamat ": "jln. listrik", "Kecamatan": "Banjarbaru selatan", "Desa": "-", "Kabupaten ": "Kab. Banjar", "Tanggal Pendirian ": "12/10/2023", "Pengurus ": "pengurus inti", "Ketua ": "Ahmadi"}, {"Token Kelompok \nberikut ini token kelompok": "18Wiif", "Nama Kelompok ": "Poklahsar Windy Sekumpul ", "Alamat ": "Jl.Sekumpul Raya, RT 003/RW 002", "Kecamatan": "Martapura", "Desa": "Sekumpul ", "Kabupaten ": "Banjar", "Tanggal Pendirian ": "12/22/2026", "Pengurus ": "-", "Ketua ": "Wiwik Kusumawati"}, {"Token Kelompok \nberikut ini token kelompok": "18Siif", "Nama Kelompok ": "Poklahsar Al-Khalifi.", "Alamat ": "Kecamatan Martapura, Kabupaten Banjar, Kalimantan Selatan.", "Kecamatan": "Martapura", "Desa": "Bincau ", "Kabupaten ": "Banjar ", "Tanggal Pendirian ": "8/22/2017", "Pengurus ": "-", "Ketua ": "Sri Ramadhan "}, {"Token Kelompok \nberikut ini token kelompok": "18Maif", "Nama Kelompok ": "Poklahsar Maju Bersama.", "Alamat ": "Jl. Meranti No. 23, RT 11/RW 01, Kelurahan Loktabat Utara, Kota Banjarbaru, Kalimantan Selatan.", "Kecamatan": "Martapura", "Desa": "Banjarbaru Utara.", "Kabupaten ": "Kota Banjarbaru, Kalimantan Selatan.", "Tanggal Pendirian ": "12/22/2008", "Pengurus ": "-", "Ketua ": "Marlina"}], "rub": [{"Kolom 1": "Token Kelompok", "Kolom 2": "Nama Kelompok ", "Kolom 3": "Jenis usaha  ", "Kolom 4": "Titik koordinat (sekretariat, desa, dan kecamatan) "}, {"Kolom 1": "24siif", "Kolom 2": "Berkah Manis Sekumpul", "Kolom 3": "Pengolahan", "Kolom 4": "https://drive.google.com/open?id=1F-kcq38ORypzEoaTk-BcZpyNP92TwIRe"}, {"Kolom 1": "19isif", "Kolom 2": "Al Husna", "Kolom 3": "Pengolahan", "Kolom 4": "https://drive.google.com/open?id=188xjVQDk6dUexKIydchrqj2haOPdNUT5"}, {"Kolom 1": "18Hjif", "Kolom 2": "Poklahsar Mina Karya Sejahtera", "Kolom 3": "Pengolahan", "Kolom 4": "https://drive.google.com/open?id=1DSA6gbn38Lc6gj9gC1VcXMZa1VOp_koS"}, {"Kolom 1": "19Hjif", "Kolom 2": "Poklahsar Banyu Berkah", "Kolom 3": "Pengolahan", "Kolom 4": "https://drive.google.com/open?id=1eCbu05-EvWLyqbqpeyhsayjw2HWpgxXA"}], "pola": [{"Kelompok": "Pokdakan Mina sejahtera", "Bidang Usaha": "Pengolahan Hasil Perikanan", "Komoditas": "Pengolahan ikan asin", "Alamat": "Sg bangkung RT 04", "Anggota Kelompok": "syahrani", "Produksi Awal (Kg)": "500", "Rata-rata Produksi (Kg)": "M3"}, {"Kelompok": "Poklahsar Windy Sekumpul (08Wiif)", "Bidang Usaha": "Pengolahan dan Pemasaran Hasil Perikanan", "Komoditas": "Pempek ikan tenggiri", "Alamat": "Jln Sekumpul Raya RT003/RW002, Sekumpul, Martapura, Kab. Banjar", "Anggota Kelompok": "Wiwik (Ketua), Siti Rahmah (Sekretaris)", "Produksi Awal (Kg)": "220", "Rata-rata Produksi (Kg)": "M2"}, {"Kelompok": "Poklahsar Mina Karya Sejahtera (18Hjif)", "Bidang Usaha": "Pengolahan dan Pemasaran Hasil Perikanan", "Komoditas": "Abon ikan gabus, kerupuk ikan patin, kerupuk ikan nila, ikan asin patin", "Alamat": "Jl. Sungai Bakung RT 04 RW 02, Sungai Tabuk, Kab. Banjar", "Anggota Kelompok": "Hj. Rahmah (Ketua), Norhayati (Sekretaris), Hamidah (Bendahara), Syahrani (Pengawas), Siti Aminah, Normalia, Rusmiati, Noorjanah, Muhammad Arsyad, Akhmad Zaini", "Produksi Awal (Kg)": "570", "Rata-rata Produksi (Kg)": "M2"}, {"Kelompok": "Poklashar Banyu Berkah (19Hjif)", "Bidang Usaha": "Pengolahan dan Pemasaran Hasil Perikanan", "Komoditas": "Ikan asin gabus, kerupuk ikan patin, abon ikan nila", "Alamat": "Jl. Paliwara Raya RT02 RW01", "Anggota Kelompok": "Hj. Masniah (Ketua), Rahmatulah (Sekretaris), Fatimah (Bendahara), Abdul Gani (Pengawas), Aminah, Samsuri, Halimah", "Produksi Awal (Kg)": "287", "Rata-rata Produksi (Kg)": "M2"}], "agenda": [{"Timestamp": "01/12/2026 22:06:15", "Token Kelompok": "POK-ALK", "Token Anggota": "Siti 44Kabu", "Jenis Surat": "Surat Masuk", "  Nomor Surat  ": "045/DKP-BJR/XI/2026", "  Tanggal Surat": "02/11/2026", "  Pengirim/Tujuan Surat  ": "Dinas Ketahanan Pangan dan Perikanan (DKPP) Kabupaten Banjar", "  Perihal  ": "Undangan sosialisasi program pekarangan lestari"}, {"Timestamp": "01/12/2026 22:07:26", "Token Kelompok": "POK-KML", "Token Anggota": "Sitti39Kelu", "Jenis Surat": "Surat Keluar", "  Nomor Surat  ": "003/POK-KML/XI/2026", "  Tanggal Surat": "04/11/2026", "  Pengirim/Tujuan Surat  ": "Dinas Perikanan Kabupaten Penajam Paser Utara (PPU)", "  Perihal  ": "Permohonan bantuan bibit ikan tambak"}, {"Timestamp": "01/12/2026 22:08:06", "Token Kelompok": "POK-ALK", "Token Anggota": "Muham39Kabu", "Jenis Surat": "Surat Keluar", "  Nomor Surat  ": "007/POK-ALK/XI/2026", "  Tanggal Surat": "09/11/2026", "  Pengirim/Tujuan Surat  ": "Kelurahan/Desa setempat", "  Perihal  ": "Pemberitahuan jadwal pertemuan rutin kelompok"}, {"Timestamp": "01/12/2026 22:09:56", "Token Kelompok": "POK-KML", "Token Anggota": "Nurha45Kelu", "Jenis Surat": "Surat Masuk", "  Nomor Surat  ": "112/PKM-PNJ/XI/2026", "  Tanggal Surat": "16/11/2026", "  Pengirim/Tujuan Surat  ": "Dinas Perikanan Kabupaten Penajam Paser Utara (PPU)", "  Perihal  ": "Undangan penyuluhan program dinas perikanan"}, {"Timestamp": "01/12/2026 22:10:51", "Token Kelompok": "POK-ALK", "Token Anggota": "Norha42Kabu", "Jenis Surat": "Surat Masuk", "  Nomor Surat  ": "078/UNLAM/KKN/XI/2026", "  Tanggal Surat": "23/11/2026", "  Pengirim/Tujuan Surat  ": "FPIK Universitas Lambung Mangkurat", "  Perihal  ": "Pemberitahuan penempatan KKN mahasiswa FPIK"}], "inventaris": [{"token kelompok ": "", "Jenis barang ": "Freezer Box 300L", "Banyak Barang ( buah/KG)": "2", "Kondisi Barang ": "Baik", "tanggal terima ": "03/12/2024", "keterangan ": "Hibah"}, {"token kelompok ": "18Hjif", "Jenis barang ": "Freezer Box 200 liter ", "Banyak Barang ( buah/KG)": "2 buah", "Kondisi Barang ": "Baik", "tanggal terima ": "15/01/2025", "keterangan ": "Hibah"}, {"token kelompok ": "18Hjif", "Jenis barang ": "lemari pengemasan ikan", "Banyak Barang ( buah/KG)": "1 buah", "Kondisi Barang ": "Baik", "tanggal terima ": "20/02/2025", "keterangan ": "Hibah"}, {"token kelompok ": "18Hjif", "Jenis barang ": "Mesin vacuum sealer", "Banyak Barang ( buah/KG)": "1 buah ", "Kondisi Barang ": "Baik", "tanggal terima ": "10/03/2025", "keterangan ": "Dibeli"}, {"token kelompok ": "18Hjif", "Jenis barang ": "Timbangan digital ", "Banyak Barang ( buah/KG)": "2 buah (30 kg)", "Kondisi Barang ": "Baik", "tanggal terima ": "10/03/2025", "keterangan ": "Dibeli"}, {"token kelompok ": "18Hjif", "Jenis barang ": "Mesin sealer Kemasan Plastik", "Banyak Barang ( buah/KG)": "2 buah ", "Kondisi Barang ": "Baik", "tanggal terima ": "05/04/2025", "keterangan ": "Dibeli"}, {"token kelompok ": "19Hjif", "Jenis barang ": "Freezer box 200 liter", "Banyak Barang ( buah/KG)": "2 buah", "Kondisi Barang ": "Baik", "tanggal terima ": "12/01/2025", "keterangan ": "Hibah"}, {"token kelompok ": "19Hjif", "Jenis barang ": "Mesin penggiling ikan/daging ", "Banyak Barang ( buah/KG)": "1 buah ", "Kondisi Barang ": "Baik", "tanggal terima ": "18/02/2025", "keterangan ": "Hibah"}, {"token kelompok ": "19Hjif", "Jenis barang ": "Mixer adonan", "Banyak Barang ( buah/KG)": "1 buah ", "Kondisi Barang ": "Baik", "tanggal terima ": "18/02/2025", "keterangan ": "Dibeli"}, {"token kelompok ": "19Hjif", "Jenis barang ": "Mesin vacuum sealer", "Banyak Barang ( buah/KG)": "1 buah", "Kondisi Barang ": "Baik", "tanggal terima ": "15/03/2025", "keterangan ": "Dibeli"}, {"token kelompok ": "19Hjif", "Jenis barang ": "Timbangan digital 30 kg ", "Banyak Barang ( buah/KG)": "2 buah", "Kondisi Barang ": "Baik", "tanggal terima ": "15/03/2025", "keterangan ": "Dibeli"}], "hadir": [{"Cap waktu": "23/12/2026 2:29:58", "Tanggal Pertemuan": "20/12/2026", "Nama Poklahsar": "Poklahsar Windy Sekumpul", "Token Kelompok": "08Wiif", "Nama Anggota": "Wiwik", "Jabatan": "Ketua", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:30:18", "Tanggal Pertemuan": "20/12/2026", "Nama Poklahsar": "Poklahsar Windy Sekumpul", "Token Kelompok": "08Wiif", "Nama Anggota": "Siti Rahmah", "Jabatan": "Sekretaris", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:30:43", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Hj. Rahmah", "Jabatan": "Ketua", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:31:04", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Norhayati", "Jabatan": "Sekretaris", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:31:24", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Hamidah", "Jabatan": "Bendahara", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:31:44", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Syahrani", "Jabatan": "Pengawas", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:32:05", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Siti Aminah", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:32:26", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Normalia", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:32:46", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Rusmiati", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:33:07", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Noorjanah", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:33:28", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Muhammad Arsyad", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:33:49", "Tanggal Pertemuan": "21/12/2026", "Nama Poklahsar": "Poklahsar Mina karya Sejahtera", "Token Kelompok": "18Hjif", "Nama Anggota": "Akhmad Zaini", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:34:10", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Hj. Masniah", "Jabatan": "Ketua", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:34:32", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Rahmatulah", "Jabatan": "Sekretaris", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:34:53", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Fatimah", "Jabatan": "Bendahara", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:35:14", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Abdul Gani", "Jabatan": "Pengawas", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:35:34", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Aminah", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:35:55", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Samsuri", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}, {"Cap waktu": "23/12/2026 2:36:15", "Tanggal Pertemuan": "22/12/2026", "Nama Poklahsar": "Poklashar Banyu Berkah", "Token Kelompok": "19Hjif", "Nama Anggota": "Halimah", "Jabatan": "Anggota", "Status Hadir": "Hadir", "Keterangan": ""}], "iuran": [{"Cap waktu": "15/12/2026 3:12:44", "1.  Periode Bulan Iuran": "Oktober", "2. Periode tahun iuran": "2026", "3.  Nama Anggota Kelompok": "Rusmiati ", "4.  Token Anggota": "-", "5. Jabatan Anggota": "Bendahara", "6. Jenis Iuran/Tabungan": "Iuran Wajib", "7. Tanggal Pembayaran": "10/07/2026", "8.   Banyaknya (Rp)": "10000", "9. Cara Pembayaran": "Tunai", "10. Bukti Pembayaran": "https://drive.google.com/open?id=1pL7ZDx2w3_oKr-1_9LyW2lSTagZbuvQj", "11.  Keterangan  ": ".", "Token kelompok": "08Wiif"}, {"Cap waktu": "15/12/2026 3:15:27", "1.  Periode Bulan Iuran": "November", "2. Periode tahun iuran": "2026", "3.  Nama Anggota Kelompok": "Noorhayati ", "4.  Token Anggota": "-", "5. Jabatan Anggota": "Bendahara", "6. Jenis Iuran/Tabungan": "Tabungan wajib", "7. Tanggal Pembayaran": "15/11/2023", "8.   Banyaknya (Rp)": "50000", "9. Cara Pembayaran": "Transfer bank", "10. Bukti Pembayaran": "https://drive.google.com/open?id=1OExvA16v9RVQBTTM2NDuw-P2ZwSRHI_1", "11.  Keterangan  ": ".", "Token kelompok": "15Suif"}, {"Cap waktu": "15/12/2026 3:17:34", "1.  Periode Bulan Iuran": "Desember", "2. Periode tahun iuran": "2026", "3.  Nama Anggota Kelompok": "Hamidan", "4.  Token Anggota": "-", "5. Jabatan Anggota": "Skretaris", "6. Jenis Iuran/Tabungan": "Iuran Sukarela", "7. Tanggal Pembayaran": "12/05/2026", "8.   Banyaknya (Rp)": "25000", "9. Cara Pembayaran": "E-wallet/QRIS", "10. Bukti Pembayaran": "https://drive.google.com/open?id=1mP0aQzIm5ec2RmyguRWowvW05DUHjJ6M", "11.  Keterangan  ": ".", "Token kelompok": "18Maif"}], "pinjaman": [{"Cap waktu": "15/12/2026 3:25:32", "1.  Jenis Catatan": "Pinjaman Baru", "2.  Nama Anggota Peminjam": "Rumiati ", "3.  Token Anggota (bila ada)": "-", "4. Jabatan anggota": "Bendahara", "5.  Hari/Tanggal Pinjaman": "10/09/2026", "6.  Besar Pinjaman Dasar/Pokok (Rp)": "100000", "7.  Bunga Pinjaman (Rp)": "20000", "8.  Persentase Bunga (%)": "2", "9. Besar Pinjaman Dasar + Bunga (Rp)": "1020000", "10. Keperluan/Tujuan Pinjaman": "Modal pembelian bahan baku ikan", "11.  Jangka Waktu Pinjaman (Bulan)": "6", "12.  Jadwal Pengembalian": "Bulanan", "13.  Tanggal Jatuh Tempo": "10/03/2027", "14.  Angsuran per Bulan (Rp)   ": "170000", "15.  Pembayaran Bulan Ke? ( hanya untuk catatan Pembayaran Angsuran/Pelunasan)": "", "16. Tanggal Pembayaran": "", "17. Jumlah pembayaran (Rp)": "", "18.  Status Pinjaman": "Belum Lunas", "19.  Masalah Pinjaman/Keterangan": ".", "20.  Bukti Pinjaman/Pembayaran": "https://drive.google.com/open?id=1Xl6nmwKO3jbdGJ8j3zna53Y1XJxCjxZC", "Token kelompok": "08Wiif"}, {"Cap waktu": "15/12/2026 3:31:28", "1.  Jenis Catatan": "Pembayaran Angsuran", "2.  Nama Anggota Peminjam": "Norhayati", "3.  Token Anggota (bila ada)": ".", "4. Jabatan anggota": "Ketua", "5.  Hari/Tanggal Pinjaman": "15/08/2026", "6.  Besar Pinjaman Dasar/Pokok (Rp)": "500000", "7.  Bunga Pinjaman (Rp)": "500000", "8.  Persentase Bunga (%)": "0", "9. Besar Pinjaman Dasar + Bunga (Rp)": "500000", "10. Keperluan/Tujuan Pinjaman": "Perbaikan alat pengolahan", "11.  Jangka Waktu Pinjaman (Bulan)": "5", "12.  Jadwal Pengembalian": "Bulanan", "13.  Tanggal Jatuh Tempo": "15/01/2027", "14.  Angsuran per Bulan (Rp)   ": "1000000", "15.  Pembayaran Bulan Ke? ( hanya untuk catatan Pembayaran Angsuran/Pelunasan)": "3", "16. Tanggal Pembayaran": "15/01/2026", "17. Jumlah pembayaran (Rp)": "100000", "18.  Status Pinjaman": "Belum Lunas", "19.  Masalah Pinjaman/Keterangan": ".", "20.  Bukti Pinjaman/Pembayaran": "https://drive.google.com/open?id=1GlxT7C9jhAZBjXPTgzkIWo3jLhv6-sEC", "Token kelompok": "15Suif"}, {"Cap waktu": "15/12/2026 3:34:21", "1.  Jenis Catatan": "Pembayaran Angsuran", "2.  Nama Anggota Peminjam": "Hj.Masniah", "3.  Token Anggota (bila ada)": ".", "4. Jabatan anggota": "Ketua", "5.  Hari/Tanggal Pinjaman": "15/08/2026", "6.  Besar Pinjaman Dasar/Pokok (Rp)": "5000000", "7.  Bunga Pinjaman (Rp)": "0", "8.  Persentase Bunga (%)": "0", "9. Besar Pinjaman Dasar + Bunga (Rp)": "500000", "10. Keperluan/Tujuan Pinjaman": "Perbaikan alat pengolahan ", "11.  Jangka Waktu Pinjaman (Bulan)": "5", "12.  Jadwal Pengembalian": "Bulanan", "13.  Tanggal Jatuh Tempo": "15/01/2027", "14.  Angsuran per Bulan (Rp)   ": "100000", "15.  Pembayaran Bulan Ke? ( hanya untuk catatan Pembayaran Angsuran/Pelunasan)": "3", "16. Tanggal Pembayaran": "15/11/2027", "17. Jumlah pembayaran (Rp)": "100000", "18.  Status Pinjaman": "Belum Lunas", "19.  Masalah Pinjaman/Keterangan": ".", "20.  Bukti Pinjaman/Pembayaran": "https://drive.google.com/open?id=1cONwIwhZF1j94b-OXX6YFQYeQ3HaEf3c", "Token kelompok": "18Maif"}, {"Cap waktu": "15/12/2026 3:37:50", "1.  Jenis Catatan": "Pelunasan", "2.  Nama Anggota Peminjam": "Nurhasanah", "3.  Token Anggota (bila ada)": ".", "4. Jabatan anggota": "Sekretaris", "5.  Hari/Tanggal Pinjaman": "01/06/2026", "6.  Besar Pinjaman Dasar/Pokok (Rp)": "750000", "7.  Bunga Pinjaman (Rp)": "15000", "8.  Persentase Bunga (%)": "2", "9. Besar Pinjaman Dasar + Bunga (Rp)": "765000", "10. Keperluan/Tujuan Pinjaman": "Modal pembelian kemasan produk", "11.  Jangka Waktu Pinjaman (Bulan)": "6", "12.  Jadwal Pengembalian": "Bulanan", "13.  Tanggal Jatuh Tempo": "", "14.  Angsuran per Bulan (Rp)   ": "127500", "15.  Pembayaran Bulan Ke? ( hanya untuk catatan Pembayaran Angsuran/Pelunasan)": "6", "16. Tanggal Pembayaran": "01/12/2026", "17. Jumlah pembayaran (Rp)": "127500", "18.  Status Pinjaman": "Lunas", "19.  Masalah Pinjaman/Keterangan": ".", "20.  Bukti Pinjaman/Pembayaran": "https://drive.google.com/open?id=1pWPKcpeCT_lh__OllHF1htAq1lk4a6EU", "Token kelompok": "08Wiif"}]};
+function _gvizRows(j){
+  const cols=(j.table.cols||[]).map((c,i)=>c.label||("Kolom "+(i+1)));
+  return (j.table.rows||[]).map(r=>{const o={};(r.c||[]).forEach((cell,i)=>{o[cols[i]]=cell?(cell.f??cell.v??""):""});return o}).filter(o=>Object.values(o).some(v=>String(v).trim()));
+}
+async function _fetchSheetByName(sheetId,sheetName){
+  try{
+    if(location.protocol==="file:")throw new Error("file");
+    const res=await fetch(`https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`);
+    const txt=await res.text();
+    const m=txt.match(/setResponse\((.*)\);?\s*$/s);if(!m)throw new Error("format");
+    return _gvizRows(JSON.parse(m[1]));
+  }catch(_){
+    return await new Promise((resolve)=>{
+      const cbName="__gvizAdm_"+Date.now()+"_"+Math.floor(Math.random()*99999);
+      const sc=document.createElement("script");
+      const timer=setTimeout(()=>{cleanup();resolve([])},10000);
+      function cleanup(){clearTimeout(timer);delete window[cbName];if(sc.parentNode)sc.parentNode.removeChild(sc)}
+      window[cbName]=function(data){cleanup();resolve(data&&data.table?_gvizRows(data):[])};
+      sc.onerror=()=>{cleanup();resolve([])};
+      sc.src=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json;responseHandler:${cbName}&sheet=${encodeURIComponent(sheetName)}`;
+      document.head.appendChild(sc);
+    });
+  }
+}
+async function _adminSources(){
+  if(_adminCache)return _adminCache;
+  const defs={
+    adart:["1H0ax8AoUs2J-C9HQq6mJffjLc_R8sKUafD6h4-vRgG8","tabel sortir"],
+    bukutamu:["1UHu7gZu_5Fc9rcSYRSDsyl7iDjT8FW6SDB-z2jnYuE8","tabel sortir Buku Tamu"],
+    kas:["1FiDnIUrv1nLdchPRdp64YTC_YcvqU6-7QGyM5b38xlA","tabel sortir"],
+    notulen:["1UHu7gZu_5Fc9rcSYRSDsyl7iDjT8FW6SDB-z2jnYuE8","tabel sortir Notulen Rapat"],
+    rkk:["1bKuFyhB1sU8cHqb1e_zJj01wjburvfkmQW1Frcwdg5k","Sortasi"],
+    rub:["1keBxGBZU0CNMljbstBrzWJE9kT51IZ8SB-2cVK7Dm7U","Sheet1"],
+    pola:["1doQTf3jrnllTU_8FdeCrapw-lrAsnnIpq4p6XrjoxIo","Sheet1"],
+    agenda:["1UHu7gZu_5Fc9rcSYRSDsyl7iDjT8FW6SDB-z2jnYuE8","tabel sortir Agenda Surat"],
+    inventaris:["1wJ4NFDCBBvDG6ENIpRJ219xOKyP7IrkvGDBVGH8SJPE","SORTASI"],
+    hadir:["1iQHJNwfSdPrzAKU_OxKvZceufLMwc3W3kS9TZtrj4mo","tabel sortir"],
+    iuran:["1kXoF71swQvTwsOfFobSr1kC1RmtClhF0Mv6Rdh93rNw","tabel sortir"],
+    pinjaman:["1mpdGggVnHo7RgCx1M52UMknwExsJqiH-gHmMGEVf2r8","tabel sortir"]
+  };
+  const out={};
+  await Promise.all(Object.entries(defs).map(async([k,[sid,sheet]])=>{
+    try{out[k]=await Promise.race([_fetchSheetByName(sid,sheet),new Promise(r=>setTimeout(()=>r([]),4000))])||[]}catch(_){out[k]=[]}
+  }));
+  Object.keys(out).forEach(k=>{if(!out[k]||!out[k].length)out[k]=_ADMIN_FALLBACK[k]||[]});
+  _adminCache=out;return out;
+}
+function _matchAdmin(rows,token,nama){
+  if(!rows||!rows.length)return[];
+  let out=token?rows.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(String(token).toLowerCase()))):[];
+  if(!out.length&&nama){const n=_normNama(nama);out=rows.filter(r=>Object.values(r).some(v=>_normNama(v)===n))}
+  return out;
+}
+function _genericTable(rows,emptyMsg){
+  if(!rows.length)return `<p style="font-size:13px;color:var(--muted)">${esc(emptyMsg)}</p>`;
+  const skip=/cap waktu|timestamp|token anggota/i;
+  const cols=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(c=>c.trim()&&!skip.test(c)&&rows.some(r=>String(r[c]??"").trim()));
+  const head=cols.map(c=>`<th>${esc(c)}</th>`).join("");
+  const body=rows.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(c=>`<td>${_cell(r[c])}</td>`).join("")}</tr>`).join("");
+  return `<div style="overflow-x:auto"><table class="doct"><thead><tr><th>No</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function _fieldRows(rows,kws){
+  const out=[];
+  rows.forEach(r=>Object.keys(r).forEach(k=>{
+    if(k==="_fromSheet")return;
+    const lk=k.toLowerCase();
+    if(kws.some(w=>lk.includes(w))&&String(r[k]).trim())out.push([k,String(r[k]).trim()]);
+  }));
+  return out;
+}
+function _kvTable(pairs,emptyMsg){
+  if(!pairs.length)return `<p style="font-size:13px;color:var(--muted)">${esc(emptyMsg)}</p>`;
+  return `<table class="kvt">${pairs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${_cell(v)}</td></tr>`).join("")}</table>`;
+}
+async function showAdminDetail(id,idx){
+  const g=allGroups.find(x=>x.id===id);if(!g)return;
+  const box=document.getElementById("adminDetail");if(!box)return;
+  box.innerHTML=`<div class="bab">${esc(BUKU_15[idx])} — ${esc(g.nama)}</div><p style="font-size:13px;color:var(--muted)">Memuat data kelompok ini…</p>`;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  const _perluProfil=[0,1,4,7].includes(idx);
+  const src=_perluProfil?await _profilSources():{pendaftaran:[],datadasar:[],anggota:[],komoditas:[],hasildata:[],ruk:[]};
+  const adm=await _adminSources();
+  const _tokenDiketahui={"windy sekumpul":"08Wiif","mina karya sejahtera":"18Hjif","banyu berkah":"19Hjif","berkat sejahtera":"15Suif","maju bersama":"18Maif"};
+  let token=g.token||_tokenDiketahui[_normNama(g.nama)]||"";
+  let pend=_matchRows(src.pendaftaran,token,g.nama);
+  if(!token&&pend.length)token=_rowToken(pend[0]);
+  const dd=_matchRows(src.datadasar,token,g.nama);
+  const ag=_matchRows(src.anggota,token,g.nama);
+  const km=_matchRows(src.komoditas,token,g.nama);
+  const hd=_matchRows(src.hasildata,token,g.nama);
+  const rk=_matchRows(src.ruk,token,g.nama);
+  const semua=[...pend,...dd,...ag,...km,...hd,...rk];
+  const kosong=`Data ${BUKU_15[idx]} untuk kelompok ${g.nama} belum ada pada sumber datanya.`;
+  const dari=(key)=>_genericTable(_matchAdmin(adm[key],token,g.nama),kosong);
+  let html="";
+  if(idx===0){
+    const st=_matchAdmin(adm.adart,token,g.nama);
+    html=_kvTable([
+      ["Nama Kelompok",g.nama],["Token Kelompok",token||"-"],
+      ["Status AD/ART",_pickCol(st[0]||{},["status ad/art"])||"Belum diketahui"],
+      ["Tanggal Pengesahan",_pickCol(st[0]||{},["tanggal pengesahan"])||"-"],
+      ["Link Dokumen AD/ART",_pickCol(st[0]||{},["link dokumen"])||"-"],
+      ["Keterangan",_pickCol(st[0]||{},["keterangan"])||"-"],
+      ["Alamat Sekretariat",_pickCol(dd[0]||{},["alamat"])||g.alamat],
+      ["Tanggal Pendirian",g.tanggalBerdiri||g.tahunBerdiri],["Ketua",g.ketua],
+      ..._fieldRows(semua,["badan hukum"])
+    ],kosong);
+  }else if(idx===1){
+    html=ag.length?_tableRows(ag,[["Nama",["nama"]],["Jabatan",["jabatan","anggota"]],["Alamat",["alamat"]]],kosong):`<p style="font-size:13px;color:var(--muted)">${esc(kosong)}</p>`;
+  }else if(idx===2){html=dari("bukutamu");
+  }else if(idx===3){html=dari("kas");
+  }else if(idx===4){
+    html=_tableRows([...km,...hd],[["Nama Anggota",["nama anggota","nama"]],["Jenis Komoditas",["jenis komoditas","komoditas"]],["Bahan Baku",["bahan baku"]],["Dokumentasi",["dokumentasi","foto"]]],kosong);
+  }else if(idx===5){html=dari("notulen");
+  }else if(idx===6){html=dari("rkk");
+  }else if(idx===7){
+    html=(rk.length?_tableRows(rk,[["Nama Anggota",["nama anggota","anggota kelompok","nama"]],["Jabatan",["jabatan"]],["Jenis Produk Olahan",["jenis produk","produk olahan"]]],kosong):`<p style="font-size:13px;color:var(--muted)">${esc(kosong)}</p>`);
+  }else if(idx===8){html=dari("rub");
+  }else if(idx===9){html=dari("pola");
+  }else if(idx===10){html=dari("agenda");
+  }else if(idx===11){html=dari("inventaris");
+  }else if(idx===12){html=dari("hadir");
+  }else if(idx===13){html=dari("iuran");
+  }else if(idx===14){html=dari("pinjaman");
+  }
+  box.innerHTML=`<div class="bab">${esc(BUKU_15[idx])} — ${esc(g.nama)}</div>${html}`;
+}
+
 function openDoc(id,type){
   const g=allGroups.find(x=>x.id===id);if(!g)return;
   const kode=kodeReg(g),m=document.getElementById("docModal"),t=document.getElementById("modalTitle"),b=document.getElementById("modalContent");
@@ -1407,12 +1534,14 @@ function openDoc(id,type){
     renderProfilGabungan(g,b);
   }else if(type==="laporan"){
     t.textContent=`Laporan Administrasi (Bab II & III) — ${g.nama}`;
-    b.innerHTML=`<div class="bab">KODIFIKASI KELOMPOK (BAB III PERKA BRSDM 4/2019)</div>
+    b.innerHTML=`      <div class="bab">KODIFIKASI KELOMPOK (BAB III PERKA BRSDM 4/2019)</div>
       <table class="kvt"><tr><td>Nomor Registrasi</td><td><b>${esc(kode)}</b></td></tr>
       <tr><td>Kelas / Jenis Usaha</td><td>${esc(g.kelas)} (${KODE_KELAS[g.kelas.toLowerCase()]||1}) / ${esc(g.jenis)}</td></tr>
       <tr><td>Kode Wilayah</td><td>${esc(g.kodeWilayah)} (${esc(g.kabKota)}, Kec. ${esc(g.kecamatan)})</td></tr></table>
-      <div class="bab">KELENGKAPAN 15 BUKU ADMINISTRASI KELOMPOK (BAB II)</div>
-      <div class="bgrid">${BUKU_15.map(x=>`<div class="bitem"><span>${esc(x)}</span><span class="bdg b2">Wajib</span></div>`).join("")}</div>`;
+      <div class="bab">KELENGKAPAN 15 ADMINISTRASI KELOMPOK (BAB II)</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Klik tulisan <b>Wajib</b> pada tiap administrasi, datanya langsung muncul di bawah ini. <span style="color:#94a3b8">Versi file: TERBARU 23 Desember 2026 — data nomor 11–15 + Tugas 4 di RUK.</span> <b>Versi file: TERBARU 23 Desember 2026 — data nomor 11–15.</b></p>
+      <div class="bgrid">${BUKU_15.map((x,i)=>`<div class="bitem"><span>${esc(x)}</span><button type="button" class="bdg b2" style="border:0;cursor:pointer;font:inherit" onclick="showAdminDetail(${g.id},${i})">Wajib</button></div>`).join("")}</div>
+      <div id="adminDetail" style="margin-top:14px"></div>`;
   }else{
     t.textContent=`Papan Nama Kelompok (Bab IV) — ${g.nama}`;
     b.innerHTML=`<p style="font-size:12px;color:#5b6b82;text-align:center;margin-bottom:12px">Spesifikasi Bab IV: 120 x 90 cm · Latar Putih · Logo KKP &amp; Pemda</p>
