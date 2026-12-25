@@ -2781,7 +2781,7 @@ document.getElementById('navHome').addEventListener('click',function(e){e.preven
   KELOMPOK.filter(function(n){return n.toLowerCase().indexOf(k)>-1}).forEach(function(n){
    var b=document.createElement('button');b.type='button';
    b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:18px 20px;border:0;border-radius:20px;cursor:pointer;font:inherit;background:linear-gradient(160deg,#fff,#f2f8ff);box-shadow:0 14px 36px rgba(11,42,82,.12)';
-   b.innerHTML='<b style="font-size:16px;color:#0b2a52">👥 Poklahsar '+n+'</b><br><span style="font-size:13px;color:#5b7290">Klik untuk melihat data keseluruhan kelompok ini dalam 12 tab</span>';
+   b.innerHTML='<b style="font-size:16px;color:#0b2a52">👥 Poklahsar '+n+'</b><br><span style="font-size:13px;color:#5b7290">Klik untuk melihat data keseluruhan kelompok ini</span>';
    b.onclick=async function(){
     location.hash='#pendaftaran';
     for(var i=0;i<40;i++){await new Promise(function(r){setTimeout(r,400)});
