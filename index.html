@@ -122,11 +122,148 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
 .bitem{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;background:#fafcff}
 @media print{body *{visibility:hidden}.mbg.open,.mbg.open *{visibility:visible}.mbg.open{position:static;background:#fff;padding:0}.mbar{display:none!important}}
+
+/* ===== Desain Premium 25 Des 2026: layout baru, isi tetap ===== */
+:root{--ink:#0a2540;--muted:#5b7290;--line:rgba(14,116,233,.12);--blue:#0284c7;--deep:#0b2a52}
+*{scroll-behavior:smooth}
+body{background:#eaf3fc;font-size:15px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 8% 0,rgba(56,189,248,.35),transparent 60%),radial-gradient(700px 460px at 105% 18%,rgba(45,212,191,.28),transparent 60%),linear-gradient(180deg,#eef6ff,#e2efff)}
+/* Hero besar */
+.hero{padding:84px 24px 118px;background:linear-gradient(120deg,#041e3a,#075985 48%,#0891b2);clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%);position:relative;overflow:hidden}
+.hero:before{content:"🐟";position:absolute;right:6%;top:38px;font-size:110px;opacity:.16;transform:rotate(-12deg)}
+.hero:after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;right:-180px;top:-300px;background:radial-gradient(circle,rgba(255,255,255,.32),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,8vw,78px);letter-spacing:.04em;line-height:1;text-shadow:0 14px 40px rgba(0,0,0,.35)}
+.hero h1:after{content:"";display:block;width:92px;height:6px;border-radius:99px;margin-top:18px;background:linear-gradient(90deg,#22d3ee,#34d399)}
+.hero p{font-size:16.5px;max-width:620px;margin-top:18px}
+/* Pencarian melayang */
+.search{margin:-58px auto 0;position:relative;z-index:5}
+.search input{padding:20px 26px 20px 54px;border-radius:999px;border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 55px rgba(4,47,94,.22);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 20px center/22px no-repeat}
+/* Bagian menu jadi panel */
+#menuMain{padding:44px 24px 70px}
+.menu-sec{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:26px;margin-bottom:26px;box-shadow:0 18px 46px rgba(11,42,82,.09);backdrop-filter:blur(14px)}
+.menu-sec h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.menu-sec h2:before{content:"";width:10px;height:26px;border-radius:99px;background:linear-gradient(180deg,#06b6d4,#0284c7)}
+.menu-sec>p{margin:4px 0 18px 20px}
+.menu-sec ul{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.menu-sec li a{position:relative;border:0;border-radius:20px;padding:20px 20px 20px 76px;min-height:92px;background:linear-gradient(160deg,#fff,#f2f8ff);box-shadow:0 10px 28px rgba(11,42,82,.08);transition:.28s cubic-bezier(.2,.8,.2,1)}
+.menu-sec li a:before{content:"📁";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;font-size:21px;border-radius:14px;background:linear-gradient(145deg,#e0f2fe,#cffafe);box-shadow:inset 0 0 0 1px rgba(2,132,199,.14)}
+.menu-sec li a:after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:800;color:#7dd3fc;transition:.25s}
+.menu-sec li a:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 24px 48px rgba(2,132,199,.22)}
+.menu-sec li a:hover:after{right:13px;color:#0284c7}
+.menu-sec li b{font-size:15.5px;color:var(--deep);padding-right:18px}
+.menu-sec li span{font-size:12.5px;line-height:1.45;display:block;margin-top:3px;padding-right:18px}
+/* Ikon per urutan kartu */
+.menu-sec:nth-of-type(1) li:nth-child(1) a:before{content:"🏠"}.menu-sec:nth-of-type(1) li:nth-child(2) a:before{content:"📊"}
+.menu-sec:nth-of-type(2) li:nth-child(1) a:before{content:"📝"}.menu-sec:nth-of-type(2) li:nth-child(2) a:before{content:"🗂️"}.menu-sec:nth-of-type(2) li:nth-child(3) a:before{content:"👥"}.menu-sec:nth-of-type(2) li:nth-child(4) a:before{content:"🦐"}
+/* Sub-halaman */
+.topbar{padding:38px 20px 76px;background:linear-gradient(120deg,#041e3a,#075985 55%,#0891b2);clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+.topbar h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.02em}
+.dmain{margin:-46px auto 60px;position:relative;z-index:2}
+.btn{border-radius:999px;padding:11px 17px;transition:.22s}.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:linear-gradient(135deg,#0284c7,#06b6d4);box-shadow:0 12px 28px rgba(2,132,199,.32)}
+.welcome-card,.panel{border-radius:26px;border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(11,42,82,.12);padding:26px}
+.wb-banner{height:260px;border-radius:20px}
+.kpis{gap:14px}.kpi{border-radius:20px;border:0;padding:20px;box-shadow:0 14px 36px rgba(11,42,82,.10);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0284c7,#22d3ee,#34d399)}
+.kpi strong{font-size:28px}
+.cgrid{gap:16px}.gcard{border:0;border-radius:20px;padding:20px;box-shadow:0 14px 36px rgba(11,42,82,.09);transition:.25s;background:linear-gradient(165deg,#fff,#f4f9ff)}
+.gcard:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(2,132,199,.18)}
+.tabs{border-radius:999px;padding:5px}.tabs button{border-radius:999px;padding:8px 15px}
+.embed-frame{border-radius:18px;height:560px}.twrap{border-radius:16px}
+.twrap th{background:linear-gradient(180deg,#e0f2fe,#eff6ff);padding:13px}
+.twrap td{padding:12px}.twrap tr:hover td{background:#f5faff}
+.tbar input,.tbar select,.tbar-ag input,.tbar-ag select,.qform input,.qform select{border-radius:13px;padding:11px 13px}
+.mbg{backdrop-filter:blur(6px)}.mbox{border-radius:26px}.mbar{background:linear-gradient(120deg,#041e3a,#075985,#0891b2);padding:16px 20px}
+footer{font-weight:600;padding-bottom:44px}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.menu-sec,.welcome-card,.panel,.kpi{animation:naik .55s ease both}
+@media(max-width:640px){.hero{padding:56px 20px 96px}.hero:before{font-size:70px}.menu-sec{padding:20px 16px;border-radius:22px}.menu-sec ul{grid-template-columns:1fr}.search{padding:0 16px}#menuMain{padding:36px 16px 56px}}
+
+/* ===== Layout Sidebar (berbeda total) ===== */
+@media(min-width:641px){
+ #viewIndeks{display:grid;grid-template-columns:minmax(240px,32%) 1fr;grid-template-areas:"hero search" "hero main" "hero footer";align-items:start}
+ #viewIndeks .hero{grid-area:hero;position:sticky;top:0;height:100vh;padding:64px 34px;clip-path:none;display:flex;align-items:center}
+ #viewIndeks .hero h1{font-size:clamp(30px,4.2vw,52px);word-break:break-word}
+ #viewIndeks .hero:before{right:24px;top:auto;bottom:44px;font-size:88px}
+ #viewIndeks .search{grid-area:search;margin:28px 34px 0;padding:0;max-width:none}
+ #viewIndeks #menuMain{grid-area:main;padding:28px 34px 50px}
+ #viewIndeks #menuMain .wrap{max-width:none}
+ #viewIndeks footer{grid-area:footer}
+ .menu-sec ul{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+}
+
+/* ===== Efek canggih ===== */
+.hero{background:linear-gradient(125deg,#041e3a,#0369a1,#06b6d4,#0d9488);background-size:220% 220%;animation:gradasi 9s ease infinite}
+@keyframes gradasi{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+.hero:before{animation:berenang 5s ease-in-out infinite}
+@keyframes berenang{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-18px)}}
+.hero h1{background:linear-gradient(90deg,#fff,#a5f3fc,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-sec{position:relative;overflow:hidden}
+.menu-sec:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:.8s;pointer-events:none}
+.menu-sec:hover:before{transform:translateX(120%)}
+.menu-sec li a{transform-style:preserve-3d}
+.menu-sec li a:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-2deg);border:1px solid rgba(34,211,238,.55)}
+.menu-sec li a:before{transition:.3s}
+.menu-sec li a:hover:before{transform:translateY(-50%) scale(1.12) rotate(-6deg);background:linear-gradient(145deg,#06b6d4,#34d399)}
+.search input:focus{transform:scale(1.015);box-shadow:0 28px 65px rgba(2,132,199,.32)}
+.search input{transition:.3s}
+.btn-pri{position:relative;overflow:hidden}
+.kpi:hover,.gcard:hover{transform:translateY(-5px)}
+.kpi,.gcard{transition:.3s}
+::selection{background:#22d3ee;color:#042f49}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#0284c7,#2dd4bf);border-radius:99px}::-webkit-scrollbar-track{background:#e2efff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#viewIndeks,.topbar,.dmain{position:relative;z-index:1}
+#tombolGelap{position:fixed;right:18px;bottom:18px;z-index:2000;border:0;cursor:pointer;padding:13px 18px;border-radius:999px;font:700 13px inherit;color:#fff;background:linear-gradient(135deg,#0c2d57,#0891b2);box-shadow:0 16px 38px rgba(4,47,94,.35)}
+#jam{margin-top:22px;display:inline-block;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);font-weight:700;font-size:13px}
+body.gelap{background:#050d1d;color:#e8f1ff}
+body.gelap .menu-sec{background:rgba(10,28,52,.82);border-color:rgba(125,211,252,.2)}
+body.gelap .menu-sec li a{background:linear-gradient(160deg,#12325e,#0a1f3d);color:#e8f1ff}
+body.gelap .menu-sec li b{color:#f0f9ff}body.gelap .menu-sec h2{color:#e0f2fe}
+body.gelap .welcome-card,body.gelap .panel,body.gelap .kpi,body.gelap .gcard{background:linear-gradient(165deg,#12325e,#0a1f3d);color:#e8f1ff}
+body.gelap .welcome-card p{color:#c7d8ee}
+.riak{position:absolute;border-radius:50%;background:rgba(34,211,238,.45);transform:scale(0);animation:riak .65s ease-out forwards;pointer-events:none}
+@keyframes riak{to{transform:scale(4);opacity:0}}
+.menu-sec li a{overflow:hidden;will-change:transform}
+.menu-sec{display:none}
+
+#modalAdmin{display:none;position:fixed;inset:0;z-index:3000;background:rgba(4,25,52,.68);backdrop-filter:blur(7px);padding:22px;overflow-y:auto}
+#modalAdmin.buka{display:block}
+#modalAdmin .isi{max-width:1080px;margin:0 auto;background:#fff;color:#0a2540;border-radius:24px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:naik .35s ease both}
+#modalAdmin .tutup{float:right;border:0;cursor:pointer;padding:10px 16px;border-radius:999px;font:700 13px inherit;color:#fff;background:linear-gradient(135deg,#0284c7,#06b6d4)}
+body.gelap #modalAdmin .isi{background:#0b2142;color:#e8f1ff}
+
+#navBeranda{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;background:rgba(4,30,58,.92);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(4,30,58,.28)}
+#navBeranda .merek{color:#fff;font-weight:800;letter-spacing:.04em;margin-right:auto}
+#navBeranda a{color:#dbeafe;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px;transition:.22s}
+#navBeranda a:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-1px)}
+#navBeranda a.utama{background:linear-gradient(135deg,#06b6d4,#34d399);color:#042f49}
+
+#menuutama,#pendaftaran,#datadasar,#dataanggota,#datakomoditas,#hasildatakelompok,#rukdata{scroll-margin-top:76px}
+.topbar{padding-top:54px}
+
+@media print{
+ body>*{display:none!important}
+ body>.mbg.open,body>#modalAdmin.buka{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important;backdrop-filter:none!important}
+ .mbg.open .mbox,#modalAdmin.buka .isi{box-shadow:none!important;max-width:none!important;border-radius:0!important;padding:0!important}
+ .mbar,#modalAdmin .tutup{display:none!important}
+ @page{margin:14mm}
+}
+
+#tabBar{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+#tabBar button{border:1px solid rgba(2,132,199,.25);background:#eff6ff;color:#075985;font:700 12.5px inherit;padding:9px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+#tabBar button:hover{transform:translateY(-2px)}
+#tabBar button.aktif{background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(2,132,199,.3)}
+#tabIsi{margin-top:6px}
 </style>
 </head>
 <body>
 
 <!-- ==================== 1. HALAMAN MENU INDEKS (TAMPILAN AWAL) ==================== -->
+<nav id="navBeranda"><a class="utama" href="#" id="navHome">🏠 Beranda</a><a href="#menuutama">Menu Utama</a></nav>
 <div id="viewIndeks">
   <header class="hero"><div class="wrap">
     <h1>POKLAHSAR</h1>
@@ -188,7 +325,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 24px 32px
         <li><a href="#"><b>Albert Clodius Vascal</b><span>Tugas individu</span></a></li>
         <li><a href="#"><b>Riefa Andrianie Kurnia Putri</b><span>Tugas individu</span></a></li>
         <li><a href="#"><b>Amanda Tasya Salsabila</b><span>Tugas individu</span></a></li>
-        <li><a href="#"><b>Izmi Agustina Nadila</b><span>Tugas individu</span></a></li>
+        <li><a href="https://izmiagustina.github.io/Izmi-Agustina152.github.io/" target="_blank" rel="noopener"><b>Izmi Agustina Nadila</b><span>Tugas individu</span></a></li>
         <li><a href="#"><b>Andhara Dila Manggala Putri</b><span>Tugas individu</span></a></li>
         <li><a href="dashboard.html#syahmira"><b>Syahmira Maulida Nayla</b><span>Biodata, hobi, dan galeri</span></a></li>
       </ul>
@@ -991,7 +1128,7 @@ const viewRukData = document.getElementById("rukdata");
 
 function syncRoute(){
   const h = location.hash;
-  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas" && h !== "#rukdata") ? "block" : "none";
+  viewIndeks.style.display    = (h !== "#hasildatakelompok" && h !== "#pendaftaran" && h !== "#menuutama" && h !== "#datadasar" && h !== "#dataanggota" && h !== "#datakomoditas" && h !== "#rukdata") ? "" : "none";
   viewUtama.style.display     = (h === "#menuutama") ? "block" : "none";
   viewHasilData.style.display = (h === "#hasildatakelompok") ? "block" : "none";
   viewDaftar.style.display    = (h === "#pendaftaran") ? "block" : "none";
@@ -1032,17 +1169,17 @@ q.addEventListener("input", function(){
   secs.forEach(function(s){
     var n = 0;
     s.querySelectorAll("li").forEach(function(li){
-      var ok = !k || li.textContent.toLowerCase().indexOf(k) > -1;
+      var ok = !!k && li.textContent.toLowerCase().indexOf(k) > -1;
       li.style.display = ok ? "" : "none";
       if (ok) n++;
     });
-    s.style.display = n ? "" : "none";
+    s.style.display = n ? "block" : "none";
     total += n;
   });
-  kosong.style.display = total ? "none" : "block";
+  kosong.style.display = (k && !total) ? "block" : "none";
 });
 
-const FALLBACK_ROWS = [];
+const FALLBACK_ROWS = [{nama:"Poklahsar Windy Sekumpul",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"Poklahsar Mina Karya Sejahtera",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"Poklahsar Banyu Berkah",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"Poklahsar Berkat Sejahtera",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"Poklahsar Maju Bersama",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"POKLAHSAR AL KHALIFI",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"POKLAHSAR KAMILAH",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"Poklahsar Panila Manis",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"berkah manis sekumpul",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0},{nama:"al husna",jenis:"POKLAHSAR",kelas:"Pemula",jumlahAnggota:0}];
 
 const KODE_KELAS = {pemula:"1",madya:"2",utama:"3"};
 const KODE_JENIS = {pokdakan:"1",kub:"2",poklahsar:"3",poklasar:"3",kugar:"4",pokmaswas:"5"};
@@ -1330,10 +1467,12 @@ async function renderProfilGabungan(g,b){
   const hd=_matchRows(src.hasildata,token,g.nama);
   const rk=_matchRows(src.ruk,token,g.nama);
   const p0=pend[0]||{},d0=dd[0]||{},h0=hd[0]||{};
-  const sejarah=_pickCol(p0,["sejarah"])||g.latarBelakang;
-  const tujuan=_pickCol(p0,["tujuan"])||g.tujuan;
-  const visi=_pickCol(p0,["visi"])||g.visi, misi=_pickCol(p0,["misi"])||g.misi;
-  const alamat=_pickCol(d0,["alamat"])||_pickCol(p0,["alamat"])||g.alamat;
+  const _semuaProfil=[...pend,...dd,...hd];
+  const _cariProfil=kws=>{for(const r of _semuaProfil){const v=_pickCol(r,kws);if(v&&v.toLowerCase()!=="null")return v}return""};
+  const sejarah=_cariProfil(["sejarah"])||g.latarBelakang;
+  const tujuan=_cariProfil(["tujuan"])||g.tujuan;
+  const visi=_cariProfil(["visi"])||g.visi, misi=_cariProfil(["misi"])||g.misi;
+  const alamat=_cariProfil(["alamat"])||g.alamat;
   const desaKec=_pickCol(d0,["desa/kecamatan","desa"])||`Desa ${g.desa}, Kec. ${g.kecamatan}`;
   const kab=_pickCol(d0,["kabupaten"])||_pickCol(h0,["kabupaten"])||g.kabKota;
   const badanHukum=_pickCol(d0,["badan hukum"])||g.noSertifikat;
@@ -1349,9 +1488,9 @@ async function renderProfilGabungan(g,b){
   const sekretaris=(sekRow?_pickCol(sekRow,["nama"]):"")||g.sekretaris;
   const bendahara=(benRow?_pickCol(benRow,["nama"]):"")||g.bendahara;
   const jmlAnggota=ag.length||g.jumlahAnggota;
-  // pinjaman: cari field pinjaman di semua sumber gabungan kelompok ini
-  const semua=[...pend,...dd,...ag,...km,...hd,...rk];
-  const pinjamRows=semua.filter(r=>Object.keys(r).some(k=>/pinjam|kredit|utang|hutang/i.test(k)&&String(r[k]).trim()));
+  // pinjaman: gabungkan dari spreadsheet Pinjaman Anggota (sumber administrasi) sesuai token kelompok
+  let pinjamRows=[];
+  try{const adm=await _adminSources();pinjamRows=_matchAdmin(adm.pinjaman,token,g.nama)}catch(e){}
   const anggotaHtml=ag.length?_tableRows(ag,[["Nama",["nama"]],["Jabatan",["jabatan"]],["No. Anggota",["no anggota"]],["Pendidikan",["pendidikan"]],["Alamat",["alamat"]]],"")
     :`<table class="doct"><thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th>Alamat</th></tr></thead><tbody>
       <tr><td>1</td><td>${esc(ketua)}</td><td>Ketua</td><td>Desa ${esc(g.desa)}</td></tr>
@@ -1390,9 +1529,9 @@ async function renderProfilGabungan(g,b){
     <div class="bab">V. DOKUMENTASI</div>
     ${_tableRows([...km,...hd],[["Jenis Komoditas",["jenis komoditas","komoditas"]],["Dokumentasi Komoditas",["dokumentasi komoditas","dokumentasi jenis","foto komoditas"]],["Dokumentasi Bahan Baku",["dokumentasi bahan baku"]]],"Dokumentasi untuk kelompok ini belum tersedia.")}
     <div class="bab">VI. PINJAMAN ANGGOTA &amp; PENUTUP</div>
-    ${pinjamRows.length?_tableRows(pinjamRows,[["Nama",["nama"]],["Pinjaman",["pinjam","kredit","utang","hutang"]]],"")
-      :`<p style="font-size:13px;color:var(--muted)">Data pinjaman anggota belum tersedia — belum ada kolom/sumber pinjaman pada data pendaftaran, data dasar, anggota, komoditas, hasil data, maupun RUK kelompok ini.</p>`}
-    <p style="font-size:13px;margin-top:10px">Profil ini disusun dari data gabungan pendaftaran kelompok, data dasar, data anggota, komoditas, hasil data, dan RUK${token?` dengan Token <b>${esc(token)}</b>`:""}.</p>`;
+    ${pinjamRows.length?_genericTable(pinjamRows,"")
+      :`<p style="font-size:13px;color:var(--muted)">Data pinjaman anggota kelompok ini belum ada di spreadsheet Pinjaman Anggota. Data baru yang masuk lewat form Pinjaman Anggota dengan token kelompok ini akan tampil otomatis di sini.</p>`}
+    <p style="font-size:13px;margin-top:10px">Profil ini disusun dari data gabungan pendaftaran kelompok, data dasar, data anggota, komoditas, hasil data, RUK, dan pinjaman anggota${token?` dengan Token <b>${esc(token)}</b>`:""}.</p>`;
 }
 
 
@@ -1539,8 +1678,8 @@ function openDoc(id,type){
       <tr><td>Kelas / Jenis Usaha</td><td>${esc(g.kelas)} (${KODE_KELAS[g.kelas.toLowerCase()]||1}) / ${esc(g.jenis)}</td></tr>
       <tr><td>Kode Wilayah</td><td>${esc(g.kodeWilayah)} (${esc(g.kabKota)}, Kec. ${esc(g.kecamatan)})</td></tr></table>
       <div class="bab">KELENGKAPAN 15 ADMINISTRASI KELOMPOK (BAB II)</div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Klik tulisan <b>Wajib</b> pada tiap administrasi, datanya langsung muncul di bawah ini. <span style="color:#94a3b8">Versi file: TERBARU 23 Desember 2026 — data nomor 11–15 + Tugas 4 di RUK.</span> <b>Versi file: TERBARU 23 Desember 2026 — data nomor 11–15.</b></p>
-      <div class="bgrid">${BUKU_15.map((x,i)=>`<div class="bitem"><span>${esc(x)}</span><button type="button" class="bdg b2" style="border:0;cursor:pointer;font:inherit" onclick="showAdminDetail(${g.id},${i})">Wajib</button></div>`).join("")}</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Klik tulisan <b>Terisi</b> atau <b>Belum terisi</b> pada tiap administrasi, datanya langsung muncul sebagai jendela melayang. <b>Versi file: 26 Desember 2026 dini hari — bar Beranda + Menu Utama saja.</b></p>
+      <div class="bgrid">${BUKU_15.map((x,i)=>`<div class="bitem"><span>${esc(x)}</span><button type="button" class="bdg b2" style="border:0;cursor:pointer;font:inherit" data-admin="${i}" onclick="showAdminDetail(${g.id},${i})">Memuat…</button></div>`).join("")}</div>
       <div id="adminDetail" style="margin-top:14px"></div>`;
   }else{
     t.textContent=`Papan Nama Kelompok (Bab IV) — ${g.nama}`;
@@ -2488,6 +2627,231 @@ setInterval(()=>{
   if(location.hash==="#dataanggota") loadAnggota();
   if(location.hash==="#datakomoditas") loadKomoditas();
 },CONFIG.AUTO_REFRESH_MS);
+</script>
+
+<script>
+(function(){
+ var c=document.createElement('canvas');c.id='fx';document.body.prepend(c);var x=c.getContext('2d'),W,H,ps=[];
+ function ukur(){W=c.width=innerWidth;H=c.height=innerHeight}ukur();addEventListener('resize',ukur);
+ for(var i=0;i<55;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,s:.25+Math.random()*.7,o:.25+Math.random()*.55});
+ (function gambar(){x.clearRect(0,0,W,H);ps.forEach(function(p){p.y-=p.s;if(p.y<-8){p.y=H+8;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(14,165,233,'+p.o+')';x.fill()});requestAnimationFrame(gambar)})();
+ var hero=document.querySelector('.hero .wrap');
+ if(hero){var j=document.createElement('div');j.id='jam';hero.appendChild(j);setInterval(function(){j.textContent='🕐 '+new Date().toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WITA'},1000)}
+ var b=document.createElement('button');b.id='tombolGelap';b.textContent='🌙 Mode Gelap';document.body.appendChild(b);
+ b.onclick=function(){document.body.classList.toggle('gelap');b.textContent=document.body.classList.contains('gelap')?'☀️ Mode Terang':'🌙 Mode Gelap'};
+ document.querySelectorAll('.menu-sec li a').forEach(function(a){
+  a.addEventListener('mousemove',function(e){var r=a.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;a.style.transform='translateY(-6px) rotateX('+(-dy*7)+'deg) rotateY('+(dx*7)+'deg)'});
+  a.addEventListener('mouseleave',function(){a.style.transform=''});
+  a.addEventListener('click',function(e){var r=a.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='riak';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';a.appendChild(s);setTimeout(function(){s.remove()},700)});
+ });
+})();
+</script>
+
+<script>
+(function(){
+ var m=document.createElement('div');m.id='modalAdmin';m.innerHTML='<div class="isi"><button class="tutup" type="button">✕ Tutup</button><div id="modalAdminIsi"></div></div>';document.body.appendChild(m);
+ m.querySelector('.tutup').onclick=function(){m.classList.remove('buka')};
+ m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('buka')});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('buka')});
+ var asal=window.showAdminDetail, pengamat=null;
+ if(typeof asal==='function'){
+  window.showAdminDetail=function(){
+   var hasil=asal.apply(this,arguments);
+   var box=document.getElementById('adminDetail');
+   function pindah(){
+    if(window.__modeTab)return;
+    if(box&&box.innerHTML.trim()){
+     document.getElementById('modalAdminIsi').innerHTML=box.innerHTML;
+     box.innerHTML='';m.classList.add('buka');
+    }
+   }
+   if(box){
+    if(pengamat)pengamat.disconnect();
+    pengamat=new MutationObserver(pindah);
+    pengamat.observe(box,{childList:true,subtree:true});
+    setTimeout(pindah,80);
+   }
+   return hasil;
+  };
+ }
+})();
+</script>
+
+<script>
+(function(){
+ var asal=window.openDoc;
+ if(typeof asal!=='function')return;
+ window.openDoc=async function(id,type){
+  asal.apply(this,arguments);
+  if(type!=='laporan')return;
+  var g=(typeof allGroups!=='undefined')?allGroups.find(function(x){return x.id===id}):null;if(!g)return;
+  try{
+   var src=await _profilSources(), adm=await _adminSources();
+   var dikenal={"windy sekumpul":"08Wiif","mina karya sejahtera":"18Hjif","banyu berkah":"19Hjif","berkat sejahtera":"15Suif","maju bersama":"18Maif"};
+   var token=g.token||dikenal[_normNama(g.nama)]||"";
+   var pend=_matchRows(src.pendaftaran,token,g.nama);
+   if(!token&&pend.length&&typeof _tokenDari==='function')token=_tokenDari(pend[0]);
+   var ag=_matchRows(src.anggota,token,g.nama), km=_matchRows(src.komoditas,token,g.nama),
+       hd=_matchRows(src.hasildata,token,g.nama), rk=_matchRows(src.ruk,token,g.nama);
+   var kunci=['adart',null,'bukutamu','kas',null,'notulen','rkk',null,'rub','pola','agenda','inventaris','hadir','iuran','pinjaman'];
+   var jumlah=kunci.map(function(k,i){
+     if(i===1)return ag.length; if(i===4)return km.length+hd.length; if(i===7)return rk.length;
+     return _matchAdmin(adm[k],token,g.nama).length;
+   });
+   document.querySelectorAll('[data-admin]').forEach(function(b){
+     var ada=jumlah[+b.dataset.admin]>0;
+     b.textContent=ada?'Terisi':'Belum terisi';
+     b.className='bdg '+(ada?'b3':'b1');
+   });
+  }catch(e){
+   document.querySelectorAll('[data-admin]').forEach(function(b){b.textContent='Belum terisi';b.className='bdg b1'});
+  }
+ };
+})();
+</script>
+
+<script>
+document.getElementById('navHome').addEventListener('click',function(e){e.preventDefault();history.pushState("",document.title,location.pathname+location.search);if(typeof syncRoute==='function')syncRoute();window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+
+<script>
+(function(){
+ var asal=window.openDoc; if(typeof asal!=='function')return;
+ var TABS=[['Ringkasan',[]],['Data Dasar',[0]],['Anggota',[1]],['Tamu/Surat/Rapat',[2,10,5,12]],['Keuangan',[3,13,14]],['Produksi',[4,9]],['RKK',[6]],['RUK',[7]],['RUB',[8]],['Inventaris & Kepatuhan',[11]],['PIECES',['pieces']],['Profil Kelompok',['profil']],['Laporan Siap Cetak',['cetak']]];
+ window.openDoc=function(id,type){
+  var hasil=asal.apply(this,arguments);
+  if(type!=='laporan')return hasil;
+  setTimeout(function(){
+   var isi=document.getElementById('modalContent'); if(!isi||document.getElementById('tabBar'))return;
+   var bar=document.createElement('div');bar.id='tabBar';
+   var wadah=document.createElement('div');wadah.id='tabIsi';
+   isi.insertBefore(bar,isi.firstChild); isi.appendChild(wadah);
+   TABS.forEach(function(t,i){
+    var b=document.createElement('button');b.type='button';b.textContent=t[0];if(i===0)b.className='aktif';
+    b.onclick=async function(){
+     bar.querySelectorAll('button').forEach(function(x){x.classList.remove('aktif')});b.classList.add('aktif');
+     Array.prototype.forEach.call(isi.children,function(el){if(el!==bar&&el!==wadah)el.style.display=(i===0?'':'none')});if(i===0){wadah.innerHTML='';window.__modeTab=false;return}
+     window.__modeTab=true;wadah.innerHTML='<p style="color:var(--muted);font-size:13px">Memuat…</p>';
+     var gabung='';
+     for(var j=0;j<t[1].length;j++){
+      var idx=t[1][j];
+      if(idx==='profil'){var gg=allGroups.find(function(x){return x.id===id});var tmp=document.createElement('div');if(gg&&typeof renderProfilGabungan==='function'){await renderProfilGabungan(gg,tmp)}gabung+=tmp.innerHTML;continue}
+      if(idx==='pieces'){gabung+='<div class="bab">Analisis PIECES — Layanan Kepuasan Sistem Poklahsar</div>'
++'<p>Form tingkat kepuasan, spreadsheet jawaban, dan Looker Studio PIECES kelompok. Gunakan filter Nama Poklahsar di Looker untuk melihat hasil per kelompok.</p>'
++'<div class="bab">Form Tingkat Kepuasan</div><iframe class="embed-frame" src="https://docs.google.com/forms/d/e/1FAIpQLScFcQhpRYtpUm8rV_sKFarOIIGuWti0BhWtlGH6GfgRfvVaiQ/viewform?embedded=true" loading="lazy"></iframe>'
++'<div class="bab">Spreadsheet Jawaban</div><iframe class="embed-frame" src="https://docs.google.com/spreadsheets/d/1jntMVmL7Y5F-0WFC6CYm4XgT0F1-LlnDyV3H0AuDvWc/edit?usp=sharing&rm=minimal" loading="lazy"></iframe>'
++'<div class="bab">Looker Studio Tingkat Kepuasan</div><iframe class="embed-frame" src="https://datastudio.google.com/embed/reporting/53646927-b932-419e-a9d8-0142ed62cd1b/page/page_12345" loading="lazy"></iframe>'
++'<div class="bab">Analisis Data Excel</div><p>Isi file Excel analisis PIECES sama dengan rekap otomatis di bawah ini. File Excel-nya bisa diunduh lewat tombol ini setelah file Excel ikut diunggah ke GitHub di folder yang sama dengan index.html.</p><p><a href="analisis-pieces-kelompok-26des.xlsx" download>⬇️ Unduh Analisis PIECES (Excel)</a></p>'
++'<div class="bab">Rekap Skor PIECES (otomatis dari spreadsheet)</div><div id="piecesRekap"><p>Memuat rekap terbaru…</p></div>';continue}
+      if(idx==='cetak'){gabung+='<div class="bab">Laporan Siap Cetak</div><p style="font-size:13px;color:var(--muted)">Klik tombol di bawah untuk mencetak laporan kelompok ini sebagai PDF tanpa halaman kosong.</p><button type="button" class="btn btn-pri" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>';continue}
+      await window.showAdminDetail(id,idx);
+      var box=document.getElementById('adminDetail');
+      if(box){gabung+=box.innerHTML;box.innerHTML=''}
+     }
+     wadah.innerHTML=gabung;
+     var pr=document.getElementById('piecesRekap');
+     if(pr){try{var json=await new Promise(function(res,rej){var cb='piecesCb'+Date.now();window[cb]=function(j){res(j);delete window[cb]};var sc=document.createElement('script');sc.src='https://docs.google.com/spreadsheets/d/1jntMVmL7Y5F-0WFC6CYm4XgT0F1-LlnDyV3H0AuDvWc/gviz/tq?tqx=out:json;responseHandler:'+cb+'&gid=815801874';sc.onerror=rej;document.head.appendChild(sc)});var rows=json.table.rows||[];var per={};
+       rows.forEach(function(r){var c=r.c||[];var nama=c[1]&&c[1].v;if(!nama)return;var skor=[];for(var k=3;k<=14;k++)skor.push(Number(c[k]&&c[k].v)||0);var key=String(nama).trim();if(!per[key])per[key]={n:0,dim:[0,0,0,0,0,0]};per[key].n++;for(var d=0;d<6;d++)per[key].dim[d]+=skor[d*2]+skor[d*2+1]});
+       var html='<table><tr><th>Nama Poklahsar</th><th>Responden</th><th>Performance</th><th>Information</th><th>Economy</th><th>Control</th><th>Efficiency</th><th>Service</th><th>Total /60</th><th>Kategori</th></tr>';
+       Object.keys(per).forEach(function(k){var v=per[k];var dim=v.dim.map(function(x){return Math.round(x/v.n*10)/10});var total=Math.round(dim.reduce(function(a,b){return a+b},0)*10)/10;var kat=total>=51?'Sangat Baik':total>=41?'Baik':total>=31?'Cukup':'Kurang';html+='<tr><td>'+k+'</td><td>'+v.n+'</td>'+dim.map(function(x){return '<td>'+x+'</td>'}).join('')+'<td><b>'+total+'</b></td><td>'+kat+'</td></tr>'});
+       html+='</table><p style="font-size:13px;color:var(--muted)">Rekap ini dihitung otomatis dari spreadsheet jawaban setiap halaman dibuka, jadi responden baru langsung ikut terhitung.</p>';
+       pr.innerHTML=Object.keys(per).length?html:'<p>Belum ada responden PIECES.</p>';
+      }catch(e){pr.innerHTML='<p>Rekap otomatis belum bisa dimuat, lihat Spreadsheet Jawaban dan Looker di atas.</p>'}}
+     wadah.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    bar.appendChild(b);
+   });
+  },80);
+  return hasil;
+ };
+})();
+</script>
+
+<script>
+(function(){
+ var KELOMPOK=['Windy Sekumpul','Mina Karya Sejahtera','Banyu Berkah','Berkat Sejahtera','Maju Bersama','AL KHALIFI','KAMILAH','Panila Manis','berkah manis sekumpul','al husna'];
+ var q=document.getElementById('q'); if(!q)return;
+ var wadah=document.createElement('div');wadah.id='hasilKelompok';wadah.style.cssText='margin:0 0 18px';
+ var mm=document.querySelector('#menuMain .wrap'); if(mm)mm.prepend(wadah); else q.closest('.search').after(wadah);
+ q.addEventListener('input',function(){
+  var k=q.value.trim().toLowerCase(); wadah.innerHTML='';
+  if(k.length<3)return;
+  var cocok=KELOMPOK.filter(function(n){return n.toLowerCase().indexOf(k)>-1});
+  if(cocok.length){var ks=document.getElementById('kosong');if(ks)ks.style.display='none'}
+  KELOMPOK.filter(function(n){return n.toLowerCase().indexOf(k)>-1}).forEach(function(n){
+   var b=document.createElement('button');b.type='button';
+   b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:18px 20px;border:0;border-radius:20px;cursor:pointer;font:inherit;background:linear-gradient(160deg,#fff,#f2f8ff);box-shadow:0 14px 36px rgba(11,42,82,.12)';
+   b.innerHTML='<b style="font-size:16px;color:#0b2a52">👥 Poklahsar '+n+'</b><br><span style="font-size:13px;color:#5b7290">Klik untuk melihat data keseluruhan kelompok ini dalam 12 tab</span>';
+   b.onclick=async function(){
+    location.hash='#pendaftaran';
+    for(var i=0;i<40;i++){await new Promise(function(r){setTimeout(r,400)});
+     if(typeof allGroups!=='undefined'&&allGroups.length){
+      var g=allGroups.find(function(x){return _normNama(x.nama)===_normNama(n)});
+      if(g){window.openDoc(g.id,'laporan');return}
+     }}
+   };
+   wadah.appendChild(b);
+  });
+ });
+})();
+</script>
+
+<script>
+(function(){
+ var asal=window.openDoc; if(typeof asal!=='function')return;
+ window.openDoc=function(id,type){
+  var hasil=asal.apply(this,arguments);
+  if(type!=='laporan')return hasil;
+  var cek=setInterval(function(){
+   var tombol=document.querySelectorAll('[data-admin]');
+   if(!tombol.length)return;
+   var terisi=[].filter.call(tombol,function(b){return b.textContent.trim()==='Terisi'}).length;
+   var belum=[].filter.call(tombol,function(b){return b.textContent.trim()==='Belum terisi'}).length;
+   if(terisi+belum<15)return;
+   clearInterval(cek);
+   if(document.getElementById('progresAdmin'))return;
+   var persen=Math.round(terisi/15*100);
+   var d=document.createElement('div');d.id='progresAdmin';
+   d.style.cssText='margin:16px 0;padding:18px;border-radius:18px;background:linear-gradient(160deg,#eff6ff,#ecfeff);border:1px solid rgba(2,132,199,.18)';
+   d.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="color:#0b2a52">📊 Kelengkapan Administrasi</b><b style="color:#0284c7">'+terisi+' dari 15 terisi · '+persen+'%</b></div>'
+    +'<div style="height:14px;border-radius:999px;background:#dbeafe;margin-top:12px;overflow:hidden"><div style="height:100%;width:'+persen+'%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#22d3ee,#34d399);transition:width .8s ease"></div></div>'
+    +'<p style="font-size:12.5px;color:#5b7290;margin:10px 0 0">'+(persen===100?'Semua administrasi lengkap. 🎉':'Masih ada '+belum+' administrasi yang belum terisi.')+'</p>';
+   var grid=document.querySelector('.bgrid'); if(grid)grid.before(d);
+  },500);
+  setTimeout(function(){clearInterval(cek)},20000);
+  return hasil;
+ };
+})();
+</script>
+
+<script>
+(function(){
+ var asalTab=null;
+ document.addEventListener('click',async function(e){
+  var b=e.target.closest&&e.target.closest('#tabBar button');
+  if(!b||b.textContent.trim()!=='Keuangan')return;
+  setTimeout(async function(){
+   var wadah=document.getElementById('tabIsi'); if(!wadah||document.getElementById('ringkasKeuangan'))return;
+   try{
+    var adm=await _adminSources();
+    var judul=document.querySelector('#modalTitle'); var nama=judul?judul.textContent.split('—').pop().trim():'';
+    var dikenal={"windy sekumpul":"08Wiif","mina karya sejahtera":"18Hjif","banyu berkah":"19Hjif","berkat sejahtera":"15Suif","maju bersama":"18Maif"};
+    var token=dikenal[_normNama(nama)]||'';
+    function ambil(k){var r=_matchAdmin(adm[k]||[],token,nama);if(!r.length&&typeof _ADMIN_FALLBACK!=='undefined')r=_matchAdmin(_ADMIN_FALLBACK[k]||[],token,nama);return r}
+    function angka(v){return Number(String(v||'').replace(/[^0-9.-]/g,''))||0}
+    function kolom(rows,kata){var t=0;rows.forEach(function(r){Object.keys(r).forEach(function(k){if(k.toLowerCase().indexOf(kata)>-1)t+=angka(r[k])})});return t}
+    var kas=ambil('kas'),iuran=ambil('iuran'),pinjam=ambil('pinjaman');
+    var masuk=kolom(kas,'pemasukan'),keluar=kolom(kas,'pengeluaran'),saldo=masuk-keluar;
+    var totalIuran=kolom(iuran,'banyaknya'),totalPinjam=kolom(pinjam,'besar pinjaman dasar/pokok');
+    function rp(n){return 'Rp'+n.toLocaleString('id-ID')}
+    var kartu=[['💰 Total Pemasukan Kas',rp(masuk)],['🧾 Total Pengeluaran Kas',rp(keluar)],['🏦 Saldo Kas',rp(saldo)],['🤝 Total Iuran/Tabungan',rp(totalIuran)],['📄 Total Pinjaman Pokok',rp(totalPinjam)],['🧮 Jumlah Transaksi',(kas.length+iuran.length+pinjam.length)+' catatan']];
+    var d=document.createElement('div');d.id='ringkasKeuangan';
+    d.innerHTML='<div class="bab">Ringkasan Keuangan Kelompok</div><div class="kpis">'+kartu.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong style="font-size:20px">'+k[1]+'</strong></div>'}).join('')+'</div>';
+    wadah.prepend(d);
+   }catch(err){}
+  },1200);
+ });
+})();
 </script>
 </body>
 </html>
