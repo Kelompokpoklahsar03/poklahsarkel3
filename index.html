@@ -2888,6 +2888,7 @@ document.getElementById('navHome').addEventListener('click',function(e){e.preven
   });}
  tampil('');
  q.addEventListener('input',function(){tampil(q.value.trim().toLowerCase())});
+ if(typeof loadData==='function'){loadData();setInterval(loadData,30000)}
  segarkanKelompok();setInterval(segarkanKelompok,1500);
 })();
 </script>
