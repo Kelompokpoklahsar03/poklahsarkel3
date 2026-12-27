@@ -404,7 +404,7 @@ body.gelap .mbox button span,body.gelap .mbox li span{color:#f0f9ff!important;ba
   <main class="dwrap dmain">
     <div class="panel"><div class="phead"><div><h2>Google Form Rencana Usaha Kelompok</h2></div></div>
       <iframe loading="lazy" class="embed-frame" style="height:700px" src="https://docs.google.com/forms/d/e/1FAIpQLSebYiG8Y_6uPnOI9EO7jjaM-7tfG3u3JxSd1UxXzei2BXxfxA/viewform?embedded=true" title="Google Form RUK"></iframe></div>
-    <div class="panel"><div class="phead"><div><h2>Data Spreadsheet RUK</h2><p>19 data anggota Windy Sekumpul, Mina Karya Sejahtera, dan Banyu Berkah.</p></div></div>
+    <div class="panel"><div class="phead"><div><h2>Data Spreadsheet RUK</h2><p>Data anggota yang masuk dari Google Form RUK.</p></div></div>
       <iframe loading="lazy" class="embed-frame" style="height:600px" src="https://docs.google.com/spreadsheets/d/1lS-I5o5bXm7JEtTmvRf3ksYQrHLFe2ZU2Pt8mOBWaac/preview#gid=1766659220" title="Spreadsheet RUK"></iframe></div>
     <div class="panel"><div class="phead"><div><h2>Looker Studio RUK</h2></div></div>
       <iframe loading="lazy" class="embed-frame" style="height:700px;border:0" src="https://datastudio.google.com/embed/reporting/a94b22d5-f688-48ed-9cbe-27f65db53793" title="Looker Studio RUK" allowfullscreen></iframe></div>
@@ -2859,6 +2859,14 @@ document.getElementById('navHome').addEventListener('click',function(e){e.preven
 <script>
 (function(){
  var KELOMPOK=['Windy Sekumpul','Mina Karya Sejahtera','Banyu Berkah','Berkat Sejahtera','Maju Bersama','AL KHALIFI','KAMILAH','Panila Manis','berkah manis sekumpul','al husna'];
+ function namaTampil(n){return /^poklahsar\b/i.test(n)?n:'Poklahsar '+n}
+ function segarkanKelompok(){
+  if(typeof allGroups==='undefined'||!allGroups.length)return;
+  var ada={};KELOMPOK.forEach(function(n){ada[_normNama(n)]=1});
+  var berubah=false;
+  allGroups.forEach(function(g){var n=String(g.nama||'').trim();if(n&&!/^Kelompok #\d+$/i.test(n)&&!ada[_normNama(n)]){KELOMPOK.push(n);ada[_normNama(n)]=1;berubah=true}});
+  if(berubah)tampil(q.value.trim().toLowerCase());
+ }
  var q=document.getElementById('q'); if(!q)return;
  var wadah=document.createElement('div');wadah.id='hasilKelompok';wadah.style.cssText='margin:0 0 18px';
  var mm=document.querySelector('#menuMain .wrap'); if(mm)mm.prepend(wadah); else q.closest('.search').after(wadah);
@@ -2867,7 +2875,7 @@ document.getElementById('navHome').addEventListener('click',function(e){e.preven
   if(k){var ks=document.getElementById('kosong');if(ks)ks.style.display='none'}
    var b=document.createElement('button');b.type='button';
    b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:18px 20px;border:0;border-radius:20px;cursor:pointer;font:inherit;background:linear-gradient(160deg,#fff,#f2f8ff);box-shadow:0 14px 36px rgba(11,42,82,.12)';
-   b.innerHTML='<b style="font-size:16px;color:#0b2a52">👥 Poklahsar '+n+'</b><br><span style="font-size:13px;color:#5b7290">Klik untuk melihat data keseluruhan kelompok ini</span>';
+   b.innerHTML='<b style="font-size:16px;color:#0b2a52">👥 '+namaTampil(n)+'</b><br><span style="font-size:13px;color:#5b7290">Klik untuk melihat data keseluruhan kelompok ini</span>';
    b.onclick=async function(){
     location.hash='#pendaftaran';
     for(var i=0;i<40;i++){await new Promise(function(r){setTimeout(r,400)});
@@ -2880,6 +2888,7 @@ document.getElementById('navHome').addEventListener('click',function(e){e.preven
   });}
  tampil('');
  q.addEventListener('input',function(){tampil(q.value.trim().toLowerCase())});
+ segarkanKelompok();setInterval(segarkanKelompok,1500);
 })();
 </script>
 
