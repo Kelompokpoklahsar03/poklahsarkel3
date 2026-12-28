@@ -1118,7 +1118,7 @@ const CONFIG = {
   HASILDATA_LOOKER_URL: "https://lookerstudio.google.com/embed/reporting/a64c057c-b3fe-494a-9748-4d7ae6cacbfb",
 
   RUK_SHEET_ID: "1lS-I5o5bXm7JEtTmvRf3ksYQrHLFe2ZU2Pt8mOBWaac",
-  RUK_GID: "1766659220",
+  RUK_GID: "0",
   RUK_SHEET_PUB_URL: "",
 
   SATMINKAL: "Balai Riset Perikanan Perairan Umum dan Penyuluhan Perikanan",
@@ -1502,7 +1502,7 @@ function renderAll(){
 /* ===== PROFIL GABUNGAN (Pendaftaran+Data Dasar+Anggota+Komoditas+Hasil Data+RUK) ===== */
 let _profilCache=null;
 function _normNama(x){return String(x||"").toLowerCase().replace(/poklahsar|poklashar|poklasar/g,"").replace(/[^a-z0-9]+/g," ").trim()}
-function _normToken(x){return String(x||"").trim().toLowerCase()}
+function _normToken(x){const t=String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");return t==="21nif"?"21nuif":t}
 function _rowToken(r){const ks=Object.keys(r);const k=ks.find(k=>/token\s*kelompok/i.test(k)&&String(r[k]).trim())||ks.find(k=>k.trim().toLowerCase()==="token");return k?String(r[k]).trim():""}
 function _rowNama(r){const ks=Object.keys(r);const k=ks.find(k=>/nama poklahsar|nama kelompok/i.test(k)&&String(r[k]).trim());return k?String(r[k]).trim():""}
 function _matchRows(rows,token,nama){
@@ -1675,7 +1675,7 @@ async function _adminSources(){
 }
 function _matchAdmin(rows,token,nama){
   if(!rows||!rows.length)return[];
-  let out=token?rows.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(String(token).toLowerCase()))):[];
+  let out=token?rows.filter(r=>Object.values(r).some(v=>_normToken(v)===_normToken(token)||String(v).toLowerCase().includes(String(token).toLowerCase()))):[];
   if(!out.length&&nama){const n=_normNama(nama);out=rows.filter(r=>Object.values(r).some(v=>_normNama(v)===n))}
   return out;
 }
@@ -1767,7 +1767,7 @@ function openDoc(id,type){
       <tr><td>Kelas / Jenis Usaha</td><td>${esc(g.kelas)} (${KODE_KELAS[g.kelas.toLowerCase()]||1}) / ${esc(g.jenis)}</td></tr>
       <tr><td>Kode Wilayah</td><td>${esc(g.kodeWilayah)} (${esc(g.kabKota)}, Kec. ${esc(g.kecamatan)})</td></tr></table>
       <div class="bab">KELENGKAPAN 15 ADMINISTRASI KELOMPOK (BAB II)</div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Klik tulisan <b>Terisi</b> atau <b>Belum terisi</b> pada tiap administrasi, datanya langsung muncul sebagai jendela melayang. <b>Versi file: 27 Desember 2026 pagi — semua kartu terhubung, RKK Amanda & Keuangan Albert tersambung — navigasi langsung, mode terang & gelap terbaca.</b></p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Klik tulisan <b>Terisi</b> atau <b>Belum terisi</b> pada tiap administrasi, datanya langsung muncul sebagai jendela melayang.</p>
       <div class="bgrid">${BUKU_15.map((x,i)=>`<div class="bitem"><span>${esc(x)}</span><button type="button" class="bdg b2" style="border:0;cursor:pointer;font:inherit" data-admin="${i}" onclick="showAdminDetail(${g.id},${i})">Memuat…</button></div>`).join("")}</div>
       <div id="adminDetail" style="margin-top:14px"></div>`;
   }else{
