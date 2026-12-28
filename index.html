@@ -1700,12 +1700,26 @@ function _kvTable(pairs,emptyMsg){
   if(!pairs.length)return `<p style="font-size:13px;color:var(--muted)">${esc(emptyMsg)}</p>`;
   return `<table class="kvt">${pairs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${_cell(v)}</td></tr>`).join("")}</table>`;
 }
+function _produksiHtml(rk,km,pola,g){
+  const num=v=>{const n=parseFloat(String(v||"").replace(/[^0-9,.-]/g,"").replace(/\.(?=\d{3}\b)/g,"").replace(",","."));return isNaN(n)?0:n};
+  const dariForm=km.filter(r=>_pickCol(r,["jumlah produksi","volume produksi","produksi (kg","produksi kg"])).map(r=>({nama:_pickCol(r,["nama anggota","nama"]),jabatan:_pickCol(r,["jabatan"]),produk:_pickCol(r,["jenis komoditas","komoditas"]),jumlah:_pickCol(r,["jumlah produksi","volume produksi","produksi (kg","produksi kg"]),satuan:_pickCol(r,["satuan produksi","satuan"])||"Kg"}));
+  const perAnggota=dariForm.length?dariForm:rk.map(r=>({nama:_pickCol(r,["nama anggota kelompok","anggota kelompok","nama anggota","nama"]),jabatan:_pickCol(r,["jabatan"]),produk:_pickCol(r,["jenis produk","produk olahan"]),jumlah:_pickCol(r,["jumlah produksi rencana","jumlah produksi"]),satuan:_pickCol(r,["satuan produksi rencana","satuan produksi"])||"Kg"}));
+  const total=perAnggota.reduce((a,r)=>a+num(r.jumlah),0);
+  const satuan=(perAnggota.find(r=>r.satuan)||{}).satuan||"Kg";
+  let h=`<div class="sub">Produksi Per Anggota</div>`;
+  h+=perAnggota.length?`<div style="overflow-x:auto"><table class="doct"><thead><tr><th>No</th><th>Nama Anggota</th><th>Jabatan</th><th>Jenis Produk</th><th>Jumlah Produksi</th><th>Satuan</th></tr></thead><tbody>${perAnggota.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nama||"-")}</td><td>${esc(r.jabatan||"-")}</td><td>${esc(r.produk||"-")}</td><td>${esc(r.jumlah||"-")}</td><td>${esc(r.satuan)}</td></tr>`).join("")}</tbody></table></div>`
+    :`<p style="font-size:13px;color:var(--muted)">Data produksi per anggota untuk kelompok ini belum ada. Isi lewat form RUK dengan token kelompok ini, nanti tampil otomatis di sini.</p>`;
+  h+=`<div class="sub">Produksi Keseluruhan Kelompok</div><table class="kvt"><tr><td>Nama Kelompok</td><td>${esc(g.nama)}</td></tr><tr><td>Jumlah Anggota Berproduksi</td><td>${perAnggota.length} orang</td></tr><tr><td>Total Produksi Kelompok</td><td><b>${total.toLocaleString("id-ID")} ${esc(satuan)}</b></td></tr></table>`;
+  if(km.length)h+=`<div class="sub">Komoditas Per Anggota</div>`+_tableRows(km,[["Nama Anggota",["nama anggota","nama"]],["Jenis Komoditas",["jenis komoditas","komoditas"]],["Bahan Baku",["bahan baku"]]],"");
+  if(pola&&pola.length)h+=`<div class="sub">Pola Produksi Keseluruhan Kelompok</div>`+_genericTable(pola,"");
+  return h;
+}
 async function showAdminDetail(id,idx){
   const g=allGroups.find(x=>x.id===id);if(!g)return;
   const box=document.getElementById("adminDetail");if(!box)return;
   box.innerHTML=`<div class="bab">${esc(BUKU_15[idx])} — ${esc(g.nama)}</div><p style="font-size:13px;color:var(--muted)">Memuat data kelompok ini…</p>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
-  const _perluProfil=[0,1,4,7].includes(idx);
+  const _perluProfil=[0,1,4,7,9].includes(idx);
   const src=_perluProfil?await _profilSources():{pendaftaran:[],datadasar:[],anggota:[],komoditas:[],hasildata:[],ruk:[]};
   const adm=await _adminSources();
   const _tokenDiketahui={"windy sekumpul":"08Wiif","mina karya sejahtera":"18Hjif","banyu berkah":"19Hjif","berkat sejahtera":"15Suif","maju bersama":"18Maif"};
@@ -1738,13 +1752,13 @@ async function showAdminDetail(id,idx){
   }else if(idx===2){html=dari("bukutamu");
   }else if(idx===3){html=dari("kas");
   }else if(idx===4){
-    html=_tableRows([...km,...hd],[["Nama Anggota",["nama anggota","nama"]],["Jenis Komoditas",["jenis komoditas","komoditas"]],["Bahan Baku",["bahan baku"]],["Dokumentasi",["dokumentasi","foto"]]],kosong);
+    html=_produksiHtml(rk,km,_matchAdmin(adm.pola,token,g.nama),g);
   }else if(idx===5){html=dari("notulen");
   }else if(idx===6){html=dari("rkk");
   }else if(idx===7){
     html=(rk.length?_tableRows(rk,[["Nama Anggota",["nama anggota","anggota kelompok","nama"]],["Jabatan",["jabatan"]],["Jenis Produk Olahan",["jenis produk","produk olahan"]]],kosong):`<p style="font-size:13px;color:var(--muted)">${esc(kosong)}</p>`);
   }else if(idx===8){html=dari("rub");
-  }else if(idx===9){html=dari("pola");
+  }else if(idx===9){html=_produksiHtml(rk,km,_matchAdmin(adm.pola,token,g.nama),g);
   }else if(idx===10){html=dari("agenda");
   }else if(idx===11){html=dari("inventaris");
   }else if(idx===12){html=dari("hadir");
