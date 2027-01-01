@@ -284,6 +284,7 @@ body.gelap .mbar button,body.gelap .btn{background:#12325e!important;color:#f0f9
 
 body.gelap .mbox button,body.gelap .mbox li,body.gelap .mbox div{color:#f0f9ff!important}
 body.gelap .mbox button span,body.gelap .mbox li span{color:#f0f9ff!important;background:transparent!important}
+@media print{.bar-cari{display:none!important}select,input,button{display:none!important}}
 </style>
 </head>
 <body>
@@ -3252,7 +3253,7 @@ modul.forEach(function(m,idx){
   var inp=document.createElement('input');
   inp.type='search';inp.placeholder='Cari anggota, kelompok, atau kriteria';inp.style.cssText=gayaKontrol;
   var bar=document.createElement('div');
-  bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;background:linear-gradient(90deg,#e0f2fe,#ccfbf1);padding:10px;border-radius:12px';
+  bar.className='bar-cari';bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;background:linear-gradient(90deg,#e0f2fe,#ccfbf1);padding:10px;border-radius:12px';
   var selA=document.createElement('select');selA.style.cssText=gayaKontrol;
   selA.innerHTML='<option value="">Semua Anggota</option>';
   var selK=document.createElement('select');selK.style.cssText=gayaKontrol;
