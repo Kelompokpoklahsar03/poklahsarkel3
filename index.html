@@ -3167,7 +3167,7 @@ modul.forEach(function(m,idx){
   txt=String(txt||'').toLowerCase();
   return (!q||txt.indexOf(q)>-1)&&(!a||txt.indexOf(String(a).toLowerCase())>-1)&&(!k||txt.indexOf(String(k).toLowerCase())>-1);
  }
- function dokumenCetak(judul,isi){
+ function dokumenCetak(judul,isi){isi=String(isi).replace(/<div class="bar-cari"[\s\S]*?<\/div>/g,'');
   var w=window.open('','_blank');
   if(!w){alert('Izinkan pop-up untuk mencetak, Izmi.');return false}
   w.document.open();
